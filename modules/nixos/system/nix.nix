@@ -10,4 +10,6 @@
     dates = "weekly";
     options = "--delete-older-than 14d";
   };
+
+  services.journald.settings.Journal.SystemMaxUse = "500M";
 }
