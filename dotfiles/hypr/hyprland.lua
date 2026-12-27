@@ -337,7 +337,7 @@ hl.window_rule({
 -- Small tools opened from the bar float in the middle of the screen.
 hl.window_rule({
     name  = "ember-popups",
-    match = { class = "^(ember-float|nm-connection-editor|nm-applet|blueman-manager|org\\.pulseaudio\\.pavucontrol)$" },
+    match = { class = "^(ember-float|nm-connection-editor|nm-applet|blueman-manager|org\\.pulseaudio\\.pavucontrol|solaar|io\\.github\\.pwr_solaar\\.solaar)$" },
     float  = true,
     size   = "960 600",
     center = true,
