@@ -1,0 +1,206 @@
+/* Ember theme for Thunderbird: GPUI Kit style (flat, square, 1px hairlines,
+   selection = filled surface + accent) in the Ember palette.
+   Thunderbird derives its look from a grey ramp, a set of "-dark" semantic
+   colours and the system selection colour, so we remap those. Components
+   re-declare tokens on their own element, hence `:root *` and not just :root. */
+@import url("ember-colors.css");
+
+:root, :root * {
+  color-scheme: dark !important;
+
+  /* Grey ramp -> warm Ember greys (dark mode reads 90 = darkest). */
+  --color-gray-90: var(--ember-base) !important;
+  --color-gray-80: var(--ember-surface) !important;
+  --color-gray-70: var(--ember-raised) !important;
+  --color-gray-60: var(--ember-border-hi) !important;
+  --color-gray-50: var(--ember-faint) !important;
+  --color-gray-40: var(--ember-muted) !important;
+  --color-gray-30: #b9b4b2 !important;
+  --color-gray-20: #d6d2d0 !important;
+  --color-gray-10: var(--ember-fg) !important;
+  --color-gray-05: var(--ember-bright) !important;
+  --color-neutral-200: var(--ember-border) !important;
+
+  /* Blue (Thunderbird's brand accent) -> Ember accent ramp. */
+  --color-blue-10: var(--ember-accent-hi) !important;
+  --color-blue-30: var(--ember-accent-hi) !important;
+  --color-blue-40: var(--ember-accent) !important;
+  --color-blue-50: var(--ember-accent) !important;
+  --color-blue-60: var(--ember-rose) !important;
+  --color-blue-70: var(--ember-blood) !important;
+  --color-ink-50: var(--ember-rose) !important;
+
+  /* Semantic dark colours. */
+  --color-surface-base-dark: var(--ember-base) !important;
+  --color-surface-lower-dark: var(--ember-black) !important;
+  --color-surface-subtle-dark: var(--ember-surface) !important;
+  --color-surface-raised-dark: var(--ember-raised) !important;
+  --color-surface-deep-dark: var(--ember-hover) !important;
+  --color-surface-border-dark: var(--ember-border) !important;
+  --color-surface-border-intense-dark: var(--ember-border-hi) !important;
+  --color-primary-soft-dark: var(--ember-blood) !important;
+  --color-primary-default-dark: var(--ember-accent) !important;
+  --color-primary-hover-dark: var(--ember-accent-hi) !important;
+  --color-primary-pressed-dark: var(--ember-accent-hi) !important;
+  --color-secondary-soft-dark: var(--ember-raised) !important;
+  --color-secondary-default-dark: var(--ember-rose) !important;
+  --color-text-base-dark: var(--ember-fg) !important;
+  --color-text-base-inverted-dark: var(--ember-base) !important;
+  --color-text-secondary-dark: var(--ember-muted) !important;
+  --color-text-muted-dark: var(--ember-faint) !important;
+  --color-text-brand-dark: var(--ember-accent) !important;
+  --color-text-highlight-dark: var(--ember-accent) !important;
+  --color-text-disabled-dark: var(--ember-faint) !important;
+  --color-text-critical-dark: var(--ember-red) !important;
+  --color-text-warning-dark: var(--ember-amber) !important;
+  --color-text-success-dark: var(--ember-green) !important;
+  --color-accent-blue-dark: var(--ember-accent) !important;
+  --color-accent-purple-dark: var(--ember-rose) !important;
+
+  /* Layout levels: 0 = content, 1 = panes/toolbars, 2+ = raised/hover. */
+  --layout-background-0: var(--ember-base) !important;
+  --layout-background-1: var(--ember-black) !important;
+  --layout-background-2: var(--ember-raised) !important;
+  --layout-background-3: var(--ember-hover) !important;
+  --layout-background-4: var(--ember-border) !important;
+  --layout-color-0: var(--ember-bright) !important;
+  --layout-color-1: var(--ember-fg) !important;
+  --layout-color-2: var(--ember-muted) !important;
+  --layout-color-3: var(--ember-faint) !important;
+  --layout-border-0: var(--ember-border) !important;
+  --layout-border-1: var(--ember-border) !important;
+  --layout-border-2: var(--ember-border-hi) !important;
+
+  /* Selection: accent instead of the system blue. */
+  --selected-item-color: var(--ember-accent) !important;
+  --selected-item-text-color: var(--ember-base) !important;
+  --item-focus-selected-border-color: var(--ember-accent) !important;
+  --listbox-focused-selected-bg: var(--ember-raised) !important;
+  --listbox-focused-selected-color: var(--ember-accent) !important;
+  --listbox-selected-bg: var(--ember-raised) !important;
+  --listbox-selected-color: var(--ember-fg) !important;
+  --listbox-hover: var(--ember-hover) !important;
+  --listbox-border-radius: 0 !important;
+  --in-content-accent-color: var(--ember-accent) !important;
+  --in-content-focus-outline-color: var(--ember-accent) !important;
+  --focus-outline-color: var(--ember-accent) !important;
+  --color-accent-primary: var(--ember-accent) !important;
+  --color-accent-primary-hover: var(--ember-accent-hi) !important;
+  --color-accent-primary-active: var(--ember-accent-hi) !important;
+
+  /* Buttons: raised cells; primary = accent with dark text. */
+  --button-background-color: var(--ember-raised) !important;
+  --button-background-color-hover: var(--ember-hover) !important;
+  --button-background-color-active: var(--ember-border) !important;
+  --button-hover-background-color: var(--ember-hover) !important;
+  --button-active-background-color: var(--ember-border) !important;
+  --button-text-color: var(--ember-fg) !important;
+  --button-text-color-hover: var(--ember-bright) !important;
+  --button-text-color-active: var(--ember-bright) !important;
+  --button-border-color: var(--ember-border-hi) !important;
+  --button-border-color-hover: var(--ember-faint) !important;
+  --button-primary-background-color: var(--ember-accent) !important;
+  --button-primary-hover-background-color: var(--ember-accent-hi) !important;
+  --button-primary-active-background-color: var(--ember-accent-hi) !important;
+  --button-primary-border-color: var(--ember-accent) !important;
+  --button-primary-text-color: var(--ember-base) !important;
+  --button-link-text-color: var(--ember-accent) !important;
+  --button-pressed-shadow: none !important;
+
+  /* Menus and popups. */
+  --panel-background-color: var(--ember-surface) !important;
+  --panel-text-color: var(--ember-fg) !important;
+  --panel-border-color: var(--ember-border-hi) !important;
+  --panel-separator-color: var(--ember-border) !important;
+
+  /* Folder pane counters. */
+  --folderpane-unread-count-background: var(--ember-accent) !important;
+  --folderpane-unread-count-text: var(--ember-base) !important;
+  --folderpane-total-count-background: var(--ember-raised) !important;
+  --folderpane-total-count-text: var(--ember-muted) !important;
+
+  /* Shape: square everywhere. */
+  --border-radius-xsmall: 0 !important;
+  --border-radius-small: 0 !important;
+  --border-radius-medium: 0 !important;
+  --border-radius-large: 0 !important;
+  --border-radius-xlarge: 0 !important;
+  --button-border-radius: 0 !important;
+  --input-border-radius: 0 !important;
+  --panel-border-radius: 0 !important;
+  --menuitem-border-radius: 0 !important;
+  --card-border-radius: 0 !important;
+  --dialog-border-radius: 0 !important;
+  --calendar-border-radius: 0 !important;
+  --toolbarbutton-border-radius: 0 !important;
+}
+
+/* ---- Things that hard-code shape or system colours ------------------- */
+button, toolbarbutton, .button, input, textarea, select, menulist,
+search-bar, global-search-bar, .search-bar, #unifiedToolbarContent search-bar,
+.tabmail-tab, .tab-background, .spaces-toolbar-button,
+#folderTree li > .container, tr[is="thread-row"], tr[is="thread-card"],
+.card-container, .unread-count, .total-count, .folder-count-badge,
+dialog, .dialog-button, richlistitem, treechildren, tree, listbox,
+menupopup, panel, menuitem, menu {
+  border-radius: 0 !important;
+}
+
+menupopup, panel {
+  --panel-background-color: var(--ember-surface) !important;
+  --panel-border-color: var(--ember-border-hi) !important;
+}
+menupopup > :is(menuitem, menu)[_moz-menuactive]:not([disabled]) {
+  background-color: var(--ember-raised) !important;
+  color: var(--ember-accent) !important;
+}
+
+/* Spaces bar (left edge) and unified toolbar: black, hairline borders. */
+#spacesToolbar {
+  background-color: var(--ember-black) !important;
+  border-inline-end: 1px solid var(--ember-border) !important;
+}
+#spacesToolbar {
+  --spaces-button-active-bg-color: var(--ember-raised) !important;
+  --spaces-button-active-text-color: var(--ember-accent) !important;
+}
+.spaces-toolbar-button.current {
+  box-shadow: inset 2px 0 0 var(--ember-accent) !important;
+}
+#unifiedToolbar, unified-toolbar, #tabs-toolbar, #navigation-toolbox {
+  background-color: var(--ember-black) !important;
+  border-color: var(--ember-border) !important;
+}
+#tabs-toolbar { border-bottom: 1px solid var(--ember-border) !important; }
+
+/* Tabs: selected = base cell with a 1px accent line on top. */
+.tabmail-tab[selected] .tab-background,
+.tabmail-tab[selected] {
+  background-color: var(--ember-base) !important;
+  box-shadow: inset 0 1px 0 var(--ember-accent) !important;
+}
+.tabmail-tab .tab-line { display: none !important; }
+
+/* Search field: black box, hairline, accent on focus; mono text. */
+global-search-bar, search-bar, #unifiedToolbarContent .search-bar {
+  --search-bar-background: var(--ember-black) !important;
+  --search-bar-border-color: var(--ember-border-hi) !important;
+  --search-bar-focus-background: var(--ember-black) !important;
+  --search-bar-color: var(--ember-fg) !important;
+  font-family: var(--ember-mono) !important;
+}
+
+/* Status bar. */
+#status-bar, .statusbar {
+  background-color: var(--ember-black) !important;
+  border-top: 1px solid var(--ember-border) !important;
+  color: var(--ember-faint) !important;
+}
+
+/* Splitters as hairlines. */
+splitter, pane-splitter, hr {
+  border-color: var(--ember-border) !important;
+}
+
+::selection { background: var(--ember-blood) !important; color: var(--ember-bright) !important; }
+:root { scrollbar-color: var(--ember-border-hi) transparent !important; }

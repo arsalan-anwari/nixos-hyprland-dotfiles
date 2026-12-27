@@ -1,0 +1,62 @@
+# rmpc defaults (`rmpc config` prints them). Config: dotfiles/rmpc/config.ron
+name = "rmpc"
+about = "Music player (MPD client)"
+
+[[section]]
+title = "Playback"
+keys = [
+  ["p", "Play / pause"],
+  ["s", "Stop"],
+  ["> / <", "Next / previous track"],
+  ["f / b", "Seek forward / back"],
+  ["z", "Toggle repeat"],
+  ["x", "Toggle random"],
+  ["c", "Toggle consume"],
+  ["v", "Toggle single"],
+]
+
+[[section]]
+title = "Tabs and views"
+keys = [
+  ["1..7", "Queue, Directories, Artists, Album Artists, Albums, Playlists, Search"],
+  ["Tab / Shift+Tab", "Next / previous tab"],
+  ["gt / gT", "Next / previous tab"],
+  ["?", "Help (every key)"],
+  [":", "Command mode"],
+  ["oI", "Current song info"],
+  ["oo", "MPD outputs"],
+  ["q", "Quit"],
+]
+
+[[section]]
+title = "Navigation"
+keys = [
+  ["h j k l / arrows", "Move"],
+  ["Ctrl+u / Ctrl+d", "Half page up / down"],
+  ["Ctrl+b / Ctrl+f", "Page up / down"],
+  ["gg / G", "Top / bottom"],
+  ["Ctrl+w h/j/k/l", "Focus pane"],
+  ["/", "Search in list"],
+  ["n / N", "Next / previous result"],
+  ["Enter", "Open / confirm"],
+  ["Esc", "Close"],
+]
+
+[[section]]
+title = "Library and queue"
+keys = [
+  ["a", "Add to queue"],
+  ["A", "Add all to queue"],
+  ["Space", "Select"],
+  ["Ctrl+Space", "Invert selection"],
+  ["Enter (queue)", "Play song"],
+  ["d / D (queue)", "Remove song / clear queue"],
+  ["K / J", "Move item up / down"],
+  ["C (queue)", "Jump to current song"],
+  ["X (queue)", "Shuffle queue"],
+  ["R", "Add random songs"],
+  ["Ctrl+s s", "Save queue as playlist"],
+  ["Ctrl+r", "Rename"],
+  ["Ctrl+z", "Context menu"],
+  ["Ctrl+u", "Update library (outside lists)"],
+]

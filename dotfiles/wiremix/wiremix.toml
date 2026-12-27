@@ -1,0 +1,37 @@
+# wiremix (PipeWire mixer TUI, run `wiremix`).
+# Ember colours; palette: ../ember/README.md. Reference for every option:
+# https://github.com/tsowell/wiremix/blob/main/wiremix.toml
+
+theme = "ember"
+# Same ceiling as the waybar volume module.
+max_volume_percent = 100.0
+enforce_max_volume = true
+
+[themes.ember]
+default_device        = { fg = "#d2b5ab" }
+default_stream        = { fg = "#d2b5ab" }
+selector              = { fg = "#d2b5ab" }
+tab                   = { fg = "#6f6e6e" }
+tab_selected          = { fg = "#f8f8f8", add_modifier = "BOLD" }
+tab_marker            = { fg = "#d2b5ab" }
+list_more             = { fg = "#6f6e6e" }
+node_title            = { fg = "#e7e7e7" }
+node_target           = { fg = "#989898" }
+volume                = { fg = "#e7e7e7" }
+volume_empty          = { fg = "#2a2524" }
+volume_filled         = { fg = "#d2b5ab" }
+meter_inactive        = { fg = "#2a2524" }
+meter_active          = { fg = "#8fa98a" }
+meter_overload        = { fg = "#c25b56" }
+meter_center_inactive = { fg = "#2a2524" }
+meter_center_active   = { fg = "#8fa98a" }
+config_device         = { fg = "#e7e7e7" }
+config_profile        = { fg = "#989898" }
+dropdown_icon         = { fg = "#d2b5ab" }
+dropdown_border       = { fg = "#3a3433" }
+dropdown_item         = { fg = "#e7e7e7" }
+dropdown_selected     = { fg = "#0a0a0a", bg = "#d2b5ab" }
+dropdown_more         = { fg = "#6f6e6e" }
+help_border           = { fg = "#3a3433" }
+help_item             = { fg = "#e7e7e7" }
+help_more             = { fg = "#6f6e6e" }

@@ -1,0 +1,50 @@
+/* Wofi, Ember theme: a square command palette with a hairline frame. */
+/* wofi loads this file as a string, so imports need absolute paths
+   (/etc/dotfiles: modules/nixos/users/dotfiles.nix) */
+@import url("file:///etc/dotfiles/repo/dotfiles/ember/colors.css");
+@import url("file:///etc/dotfiles/state/accent.css");
+
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+}
+
+window {
+  background-color: alpha(@ember_surface, 0.92);
+  border: 1px solid @ember_border_hi;
+}
+
+#outer-box { padding: 0; }
+
+#input {
+  margin: 0;
+  padding: 10px 14px;
+  border: none;
+  border-bottom: 1px solid @ember_border;
+  background: transparent;
+  color: @ember_bright;
+  caret-color: @ember_accent;
+}
+#input:focus { border-bottom-color: @ember_accent; }
+#input image { color: @ember_faint; margin-right: 6px; }
+#input placeholder { color: @ember_faint; }
+
+#scroll { margin: 6px; }
+#inner-box { background: transparent; }
+
+#entry {
+  padding: 6px 10px;
+  border: 1px solid transparent;
+}
+#entry:hover { background: @ember_hover; }
+#entry:selected {
+  background: @ember_raised;
+  border-color: @ember_border_hi;
+}
+
+#text { color: @ember_fg; margin-left: 8px; }
+#entry:selected #text { color: @ember_accent; font-weight: 700; }
+#img { margin-left: 2px; }

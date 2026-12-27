@@ -1,0 +1,73 @@
+# Custom maps live in dotfiles/nvim/init.lua; the rest are Neovim built-ins.
+name = "Neovim"
+about = "Editor. Leader is Space"
+
+[[section]]
+title = "Custom (init.lua)"
+keys = [
+  ["Space w", "Save"],
+  ["Space q", "Quit"],
+  ["Space e", "File browser (netrw)"],
+  ["Space d", "Diagnostics for this line"],
+  ["Esc", "Clear search highlight"],
+  ["Ctrl+h/j/k/l", "Focus window left / down / up / right"],
+  ["< / > (visual)", "Indent and keep selection"],
+]
+
+[[section]]
+title = "LSP (built in)"
+keys = [
+  ["K", "Hover docs"],
+  ["gd", "Go to definition"],
+  ["grr", "References"],
+  ["grn", "Rename symbol"],
+  ["gra", "Code action"],
+  ["gri", "Go to implementation"],
+  ["gO", "Document symbols"],
+  ["[d / ]d", "Previous / next diagnostic"],
+  ["Ctrl+s (insert)", "Signature help"],
+  ["Ctrl+x Ctrl+o", "Completion"],
+]
+
+[[section]]
+title = "Moving"
+keys = [
+  ["h j k l", "Left / down / up / right"],
+  ["w / b / e", "Next word / previous word / word end"],
+  ["0 / ^ / $", "Line start / first char / line end"],
+  ["gg / G", "First / last line"],
+  ["{ / }", "Previous / next paragraph"],
+  ["%", "Matching bracket"],
+  ["Ctrl+d / Ctrl+u", "Half page down / up"],
+  ["f<c> / t<c>", "Jump to / before character"],
+  ["Ctrl+o / Ctrl+i", "Jump back / forward"],
+]
+
+[[section]]
+title = "Editing"
+keys = [
+  ["i / a", "Insert before / after cursor"],
+  ["I / A", "Insert at line start / end"],
+  ["o / O", "New line below / above"],
+  ["v / V / Ctrl+v", "Visual / line / block select"],
+  ["d / c / y + motion", "Delete / change / yank"],
+  ["dd / cc / yy", "Delete / change / yank line"],
+  ["p / P", "Paste after / before"],
+  ["u / Ctrl+r", "Undo / redo"],
+  [".", "Repeat last change"],
+  ["ciw / ci\"", "Change word / inside quotes"],
+  [">> / <<", "Indent / unindent line"],
+  ["gcc / gc", "Toggle comment (line / selection)"],
+]
+
+[[section]]
+title = "Search and files"
+keys = [
+  ["/ / ?", "Search forward / backward"],
+  ["n / N", "Next / previous match"],
+  ["* / #", "Search word under cursor"],
+  [":%s/a/b/g", "Replace in file"],
+  [":e <file>", "Open file"],
+  [":w / :q / :wq", "Write / quit / both"],
+  [":vs / :sp", "Vertical / horizontal split"],
+]

@@ -1,0 +1,16 @@
+# Wofi, Ember theme (style.css). Also used by the power menu.
+show=drun
+prompt=Search
+width=560
+height=400
+location=center
+halign=fill
+insensitive=true
+matching=fuzzy
+allow_images=true
+image_size=18
+hide_scroll=true
+no_actions=true
+term=kitty
+key_expand=Tab
+gtk_dark=true

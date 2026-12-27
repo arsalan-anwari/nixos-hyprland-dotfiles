@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "postgres": {
+      "command": "with-secrets",
+      "args": [
+        "docker", "run", "-i", "--rm", "--network=host", "-e", "DATABASE_URI",
+        "crystaldba/postgres-mcp:0.3.0", "--access-mode=restricted"
+      ]
+    }
+  }
+}

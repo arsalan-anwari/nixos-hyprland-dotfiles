@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Screen brightness for the bar and the brightness keys.
+# Uses the backlight when there is one (laptops), otherwise DDC/CI
+# (external monitors, needs ddcutil + the i2c group).
+#   brightness get          JSON for waybar (prints nothing if unsupported)
+#   brightness up|down      +/- STEP percent
+#   brightness set N        set to N percent
+#   add --print to up/down/set to print the new level (used by ./osd)
+set -u
+STEP=5
+SIGNAL=8 # matches "signal" of custom/brightness in config.jsonc
+lock=${XDG_RUNTIME_DIR:-/tmp}/ember-brightness.lock
+
+backlight() { [ -n "$(ls -A /sys/class/backlight 2>/dev/null)" ]; }
+ddc() { ddcutil --sleep-multiplier 0.4 "$@" 2>/dev/null; }
+
+get() {
+  if backlight; then
+    brightnessctl -m | cut -d, -f4 | tr -d %
+  else
+    # "VCP 10 C <current> <max>"
+    ddc getvcp 10 --brief | awk '$3 == "C" { printf "%d", $4 * 100 / $5 }'
+  fi
+}
+
+apply() { # apply +N | -N | =N
+  local op=$1 n=$2
+  if backlight; then
+    case $op in
+      +) brightnessctl -q set "$n%+" ;;
+      -) brightnessctl -q set "$n%-" ;;
+      =) brightnessctl -q set "$n%" ;;
+    esac
+  else
+    case $op in
+      =) ddc --noverify setvcp 10 "$n" ;;
+      *) ddc --noverify setvcp 10 "$op" "$n" ;;
+    esac
+  fi
+}
+
+case ${1:-get} in
+  get)
+    v=$(get)
+    [ -z "$v" ] && exit 0
+    printf '{"text":"<span color=\\"#6f6e6e\\">BRI</span> %3s%%","tooltip":"Brightness %s%%\\nScroll: adjust  Click: 100%%  Right-click: 40%%","percentage":%s}\n' "$v" "$v" "$v"
+    ;;
+  up|down|set)
+    exec 9>"$lock"
+    flock -n 9 || exit 0 # drop key repeats while the monitor is still busy
+    case $1 in
+      up)   apply + "$STEP" ;;
+      down) apply - "$STEP" ;;
+      set)  apply = "${2:?percent}" ;;
+    esac
+    pkill -RTMIN+$SIGNAL waybar
+    [[ " $* " == *" --print "* ]] && get
+    ;;
+  *) echo "usage: $0 get|up|down|set N" >&2; exit 2 ;;
+esac

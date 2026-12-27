@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Battery of Logitech devices for waybar (custom/logitech), read with Solaar:
+# a keyboard / mouse icon per device with its level.
+# Long-running: prints a greyed placeholder at once (a read takes ~12 s),
+# then updates every 5 minutes; greyed when no battery is reported.
+command -v solaar >/dev/null || exit 0 # features.logitech off: hide the module
+idle='{"text":"<span color='\''#6f6e6e'\''> --  \U000f037d --</span>","class":"offline"}'
+echo -e "$idle"
+while :; do
+  solaar show 2>/dev/null | awk -v idle="$(echo -e "$idle")" '
+    /^  [0-9]+: / { dev++; kind = ""; done = 0; next }
+    dev && kind == "" && /^ +Kind +: / { kind = $NF }
+    dev && !done && /^ +Battery: [0-9]+%/ {
+      done = 1
+      pct = $2; sub(/%.*/, "", pct)
+      icon = kind == "keyboard" ? "\xef\x84\x9c" : kind == "mouse" ? "\xf3\xb0\x8d\xbd" : kind
+      text = text (text ? "  " : "") "<span color=\x27#6f6e6e\x27>" icon "</span>  " pct "%"
+      if (min == "" || pct + 0 < min) min = pct + 0
+    }
+    END {
+      if (min == "") { print idle; exit }
+      cls = min <= 10 ? "critical" : min <= 25 ? "warning" : ""
+      printf "{\"text\":\"%s\",\"class\":\"%s\"}\n", text, cls
+    }'
+  sleep 300
+done

@@ -1,0 +1,244 @@
+/* Ember theme for Firefox: GPUI Kit style (flat, square, 1px hairlines,
+   selection = filled surface + accent) in the Ember palette.
+   Mostly overrides Firefox's own design tokens, so it survives updates. */
+@import url("ember-colors.css");
+
+/* ---- Tokens ----------------------------------------------------------- */
+:root {
+  color-scheme: dark !important;
+
+  /* Shape: everything square. */
+  --border-radius-xsmall: 0 !important;
+  --border-radius-small: 0 !important;
+  --border-radius-medium: 0 !important;
+  --border-radius-large: 0 !important;
+  --border-radius-xlarge: 0 !important;
+  --toolbarbutton-border-radius: 0 !important;
+  --tab-border-radius: 0 !important;
+  --urlbar-border-radius: 0 !important;
+  --urlbar-inner-border-radius: 0 !important;
+  --urlbar-background-border-radius: 0 !important;
+  --urlbarview-border-radius: 0 !important;
+  --urlbarview-row-border-radius: 0 !important;
+  --urlbarview-icon-border-radius: 0 !important;
+  --panel-border-radius: 0 !important;
+  --panel-menuitem-border-radius: 0 !important;
+  --button-border-radius: 0 !important;
+  --input-border-radius: 0 !important;
+  --input-search-border-radius: 0 !important;
+  --card-border-radius: 0 !important;
+  --dialog-border-radius: 0 !important;
+  --tab-box-shadow-selected: none !important;
+  --panel-box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5) !important;
+  --content-area-shadow: none !important;
+
+  /* Accent + text. */
+  --color-accent-primary: var(--ember-accent) !important;
+  --color-accent-primary-hover: var(--ember-accent-hi) !important;
+  --color-accent-primary-active: var(--ember-accent-hi) !important;
+  --color-accent-primary-selected: var(--ember-accent) !important;
+  --color-accent-attention: var(--ember-accent) !important;
+  --focus-outline-color: var(--ember-accent) !important;
+  --text-color: var(--ember-fg) !important;
+  --text-color-deemphasized: var(--ember-muted) !important;
+  --text-color-disabled: var(--ember-faint) !important;
+  --text-color-error: var(--ember-red) !important;
+  --link-color: var(--ember-accent) !important;
+  --link-color-hover: var(--ember-accent-hi) !important;
+  --link-color-active: var(--ember-accent-hi) !important;
+  --icon-color: var(--ember-fg) !important;
+
+  /* Surfaces + hairlines. */
+  --background-color-canvas: var(--ember-base) !important;
+  --background-color-box: var(--ember-surface) !important;
+  --background-color-list-item-hover: var(--ember-hover) !important;
+  --border-color: var(--ember-border) !important;
+  --border-color-deemphasized: var(--ember-border) !important;
+  --border-color-interactive: var(--ember-border-hi) !important;
+  --border-color-interactive-hover: var(--ember-faint) !important;
+  --border-color-selected: var(--ember-accent) !important;
+  --chrome-content-separator-color: var(--ember-border) !important;
+  --tabs-navbar-separator-color: var(--ember-border) !important;
+
+  /* Window chrome: tab strip on black, toolbars on base. */
+  --toolbox-background-color: var(--ember-black) !important;
+  --toolbox-background-color-inactive: var(--ember-black) !important;
+  --toolbox-text-color: var(--ember-muted) !important;
+  --toolbox-text-color-inactive: var(--ember-faint) !important;
+  --toolbar-background-color: var(--ember-base) !important;
+  --toolbar-text-color: var(--ember-fg) !important;
+  --toolbarseparator-color: var(--ember-border) !important;
+  --toolbarbutton-icon-fill: var(--ember-fg) !important;
+  --toolbarbutton-icon-fill-attention: var(--ember-accent) !important;
+  --toolbarbutton-background-color-hover: var(--ember-hover) !important;
+  --toolbarbutton-background-color-active: var(--ember-raised) !important;
+  --toolbarbutton-badge-background-color: var(--ember-accent) !important;
+
+  /* Tabs: selected tab is a filled cell joined to the toolbar. */
+  --tab-background-color: transparent !important;
+  --tab-background-color-hover: var(--ember-surface) !important;
+  --tab-background-color-selected: var(--ember-base) !important;
+  --tab-text-color: var(--ember-muted) !important;
+  --tab-text-color-hover: var(--ember-fg) !important;
+  --tab-text-color-selected: var(--ember-bright) !important;
+  --tab-border-color-selected: transparent !important;
+  --tab-border-color-accent: var(--ember-accent) !important;
+  --tab-dragover-outline-color: var(--ember-accent) !important;
+
+  /* Address bar. */
+  --toolbar-field-background-color: var(--ember-black) !important;
+  --toolbar-field-background-color-focus: var(--ember-black) !important;
+  --toolbar-field-text-color: var(--ember-fg) !important;
+  --toolbar-field-text-color-focus: var(--ember-bright) !important;
+  --toolbar-field-border-color: var(--ember-border-hi) !important;
+  --toolbar-field-border-color-focus: var(--ember-accent) !important;
+  --urlbar-box-background-color: var(--ember-raised) !important;
+  --urlbar-box-background-color-hover: var(--ember-hover) !important;
+  --urlbar-box-text-color: var(--ember-muted) !important;
+  --urlbarview-background-color-hover: var(--ember-hover) !important;
+  --urlbarview-background-color-selected: var(--ember-raised) !important;
+  --urlbarview-text-color-selected: var(--ember-accent) !important;
+  --urlbarview-text-color-secondary: var(--ember-faint) !important;
+  --urlbarview-text-color-action: var(--ember-accent) !important;
+  --urlbarview-separator-color: var(--ember-border) !important;
+
+  /* Menus and popups. */
+  --panel-background-color: var(--ember-surface) !important;
+  --panel-text-color: var(--ember-fg) !important;
+  --panel-border-color: var(--ember-border-hi) !important;
+  --panel-separator-color: var(--ember-border) !important;
+  --panel-footer-background-color: var(--ember-raised) !important;
+  --panel-footer-text-color: var(--ember-fg) !important;
+
+  /* Buttons and inputs. */
+  --button-background-color: var(--ember-raised) !important;
+  --button-background-color-hover: var(--ember-hover) !important;
+  --button-background-color-active: var(--ember-border) !important;
+  --button-text-color: var(--ember-fg) !important;
+  --button-border-color: var(--ember-border-hi) !important;
+  --button-background-color-primary: var(--ember-accent) !important;
+  --button-background-color-primary-hover: var(--ember-accent-hi) !important;
+  --button-background-color-primary-active: var(--ember-accent-hi) !important;
+  --button-text-color-primary: var(--ember-base) !important;
+  --button-text-color-primary-hover: var(--ember-base) !important;
+  --button-text-color-primary-active: var(--ember-base) !important;
+  --button-border-color-primary: var(--ember-accent) !important;
+  --input-background-color: var(--ember-black) !important;
+  --input-border-color: var(--ember-border-hi) !important;
+  --input-text-color: var(--ember-fg) !important;
+
+  /* Status colours (message bars, badges). */
+  --background-color-information: var(--ember-surface) !important;
+  --background-color-success: var(--ember-surface) !important;
+  --background-color-warning: var(--ember-surface) !important;
+  --background-color-critical: var(--ember-surface) !important;
+  --icon-color-information: var(--ember-accent) !important;
+  --icon-color-success: var(--ember-green) !important;
+  --icon-color-warning: var(--ember-amber) !important;
+  --icon-color-critical: var(--ember-red) !important;
+  --message-bar-border-color: var(--ember-border-hi) !important;
+
+  /* Sidebar. */
+  --sidebar-background-color: var(--ember-black) !important;
+  --sidebar-text-color: var(--ember-fg) !important;
+  --sidebar-border-color: var(--ember-border) !important;
+
+  /* Blank page while a tab loads. */
+  --tabpanel-background-color: var(--ember-base) !important;
+}
+
+/* ---- Tabs ------------------------------------------------------------- */
+/* Flat cells: drop the gradient border, mark the selected tab with a
+   1px accent line on top, like the active workspace in waybar. */
+.tab-background {
+  border: none !important;
+  margin-block: 0 !important;
+  box-shadow: none !important;
+}
+.tab-background:is([selected], [multiselected]) {
+  background: var(--ember-base) !important;
+  border-top: 1px solid var(--ember-accent) !important;
+}
+.tabbrowser-tab {
+  padding-inline: 0 !important;
+  border-inline-end: 1px solid var(--ember-border) !important;
+}
+.tab-close-button { border-radius: 0 !important; }
+#tabbrowser-tabs { border-inline-start: none !important; }
+#TabsToolbar { border-bottom: 1px solid var(--ember-border) !important; }
+
+/* ---- Toolbars --------------------------------------------------------- */
+#nav-bar {
+  border-top: none !important;
+  border-bottom: 1px solid var(--ember-border) !important;
+  box-shadow: none !important;
+}
+#PersonalToolbar {
+  background: var(--ember-base) !important;
+  border-bottom: 1px solid var(--ember-border) !important;
+}
+toolbarbutton, .toolbarbutton-icon, .toolbarbutton-badge-stack,
+.toolbarbutton-text { border-radius: 0 !important; }
+
+/* Address bar: black field with a hairline, accent hairline on focus,
+   monospace text like the rest of the system. */
+#urlbar-background, #searchbar {
+  border: 1px solid var(--ember-border-hi) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+#urlbar[focused] > #urlbar-background,
+#urlbar[open] > #urlbar-background {
+  border-color: var(--ember-accent) !important;
+  background: var(--ember-black) !important;
+}
+#urlbar-input, .urlbar-input, #searchbar input {
+  font-family: var(--ember-mono) !important;
+  font-size: 12px !important;
+}
+#identity-box, #tracking-protection-icon-container,
+#urlbar .urlbar-page-action, #identity-icon-box, #identity-permission-box {
+  border-radius: 0 !important;
+}
+
+/* ---- Menus and panels ------------------------------------------------- */
+/* Menus default to the system Menu colours; force the Ember surface. */
+menupopup, panel {
+  color-scheme: dark !important;
+  --panel-border-radius: 0 !important;
+  --panel-background-color: var(--ember-surface) !important;
+  --panel-text-color: var(--ember-fg) !important;
+  --panel-border-color: var(--ember-border-hi) !important;
+  --panel-padding: 4px 0 !important;
+  --menuitem-border-radius: 0 !important;
+  --menuitem-margin: 0 !important;
+}
+menubar > menu[_moz-menuactive]:not([disabled]),
+menubar > menu[open] {
+  background-color: var(--ember-raised) !important;
+  color: var(--ember-accent) !important;
+}
+menupopup > menuitem, menupopup > menu,
+panelview .subviewbutton, .panel-subview-body > toolbarbutton {
+  border-radius: 0 !important;
+  margin-inline: 0 !important;
+}
+menupopup > :is(menuitem, menu):is([_moz-menuactive], :hover):not([disabled]),
+panelview .subviewbutton:not([disabled]):hover {
+  background-color: var(--ember-raised) !important;
+  color: var(--ember-accent) !important;
+}
+menuseparator, toolbarseparator {
+  border-color: var(--ember-border) !important;
+}
+
+/* ---- Sidebar ---------------------------------------------------------- */
+#sidebar-box, #sidebar-main, sidebar-main {
+  background: var(--ember-black) !important;
+  border-color: var(--ember-border) !important;
+}
+#sidebar-splitter { border-color: var(--ember-border) !important; }
+
+/* ---- Scrollbars + selection ------------------------------------------ */
+:root { scrollbar-color: var(--ember-border-hi) transparent !important; }
+::selection { background: var(--ember-blood) !important; color: var(--ember-bright) !important; }

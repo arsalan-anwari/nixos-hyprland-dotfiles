@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Change volume / mic / brightness and show a short centred popup (via mako,
+# styled by the [app-name=ember-osd] section in ../../mako/config).
+#   osd volume up|down|mute
+#   osd mic mute|up|down
+#   osd brightness up|down
+set -u
+here=$(dirname "$0")
+idfile=${XDG_RUNTIME_DIR:-/tmp}/ember-osd.id
+STEP=5%
+
+# 20-cell text bar: accent for the filled part, hairline colour for the rest
+bar() {
+  local pct=$1 cells=20 filled i on='' off=''
+  filled=$(( (pct * cells + 50) / 100 ))
+  (( filled > cells )) && filled=$cells
+  for ((i = 0; i < cells; i++)); do
+    if (( i < filled )); then on+='━'; else off+='━'; fi
+  done
+  printf "<span color='#d2b5ab'>%s</span><span color='#3a3433'>%s</span>" "$on" "$off"
+}
+
+show() { # show LABEL PERCENT [STATE]
+  local label=$1 pct=$2 state=${3:-} value id
+  if [ -n "$state" ]; then
+    value="<span color='#c25b56'>$state</span>"
+  else
+    value=$(printf '%3d%%' "$pct")
+  fi
+  id=$(cat "$idfile" 2>/dev/null || echo 0)
+  notify-send -a ember-osd -u low -e -p -r "$id" \
+    "$label" "$(bar "$pct")  $value" > "$idfile"
+}
+
+# wpctl prints "Volume: 0.45" or "Volume: 0.45 [MUTED]"
+audio() { # audio SINK|SOURCE LABEL
+  local out pct
+  out=$(wpctl get-volume "@DEFAULT_AUDIO_$1@")
+  pct=$(awk '{ printf "%d", $2 * 100 + 0.5 }' <<<"$out")
+  if [[ $out == *MUTED* ]]; then show "$2" "$pct" MUTED; else show "$2" "$pct"; fi
+}
+
+case "${1:-} ${2:-}" in
+  "volume up")   wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ "$STEP+"; audio SINK VOLUME ;;
+  "volume down") wpctl set-volume @DEFAULT_AUDIO_SINK@ "$STEP-";      audio SINK VOLUME ;;
+  "volume mute") wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle;          audio SINK VOLUME ;;
+  "mic up")      wpctl set-volume -l 1 @DEFAULT_AUDIO_SOURCE@ "$STEP+"; audio SOURCE MIC ;;
+  "mic down")    wpctl set-volume @DEFAULT_AUDIO_SOURCE@ "$STEP-";      audio SOURCE MIC ;;
+  "mic mute")    wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle;          audio SOURCE MIC ;;
+  "brightness up"|"brightness down")
+    # prints the new level; prints nothing when it skipped a key repeat
+    pct=$("$here/brightness" "$2" --print)
+    [ -n "$pct" ] && show BRIGHTNESS "$pct" ;;
+  *) echo "usage: $0 volume|mic up|down|mute, or brightness up|down" >&2; exit 2 ;;
+esac

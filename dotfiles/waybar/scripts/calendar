@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Thunderbird calendar (clock click, Super+K), floating and centred like the other bar popups.
+# Not a window rule: Thunderbird's single main window opens titled "Mozilla Thunderbird", so a rule can't tell it's the calendar.
+set -u
+main() {
+  hyprctl clients -j | jq -r 'first(.[] | select(.class == "thunderbird" and (.title | endswith("Mozilla Thunderbird"))) | .address) // empty'
+}
+ws=$(hyprctl activeworkspace -j | jq -r .id)
+thunderbird -calendar >/dev/null 2>&1 &
+for _ in $(seq 1 150); do
+  addr=$(main)
+  [ -n "$addr" ] && break
+  sleep 0.1
+done
+[ -n "${addr:-}" ] || exit 1
+hyprctl dispatch "hl.dsp.focus({ window = \"address:$addr\" })" >/dev/null
+hyprctl dispatch "hl.dsp.window.move({ workspace = $ws })" >/dev/null
+hyprctl dispatch 'hl.dsp.window.float({ action = "enable" })' >/dev/null
+hyprctl dispatch 'hl.dsp.window.resize({ x = 1400, y = 860, exact = true })' >/dev/null
+hyprctl dispatch 'hl.dsp.window.center()' >/dev/null

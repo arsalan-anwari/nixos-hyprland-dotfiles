@@ -1,0 +1,75 @@
+/* Ember theme for Thunderbird's own pages (settings, add-ons, account setup).
+   Mail bodies are left alone: everything is scoped to about: pages. */
+@import url("ember-colors.css");
+
+@-moz-document url-prefix("about:") {
+  :root, :root * {
+    color-scheme: dark !important;
+    --border-radius-xsmall: 0 !important;
+    --border-radius-small: 0 !important;
+    --border-radius-medium: 0 !important;
+    --border-radius-large: 0 !important;
+    --button-border-radius: 0 !important;
+    --input-border-radius: 0 !important;
+    --card-border-radius: 0 !important;
+    --page-nav-button-border-radius: 0 !important;
+
+    --color-gray-90: var(--ember-base) !important;
+    --color-gray-80: var(--ember-surface) !important;
+    --color-gray-70: var(--ember-raised) !important;
+    --color-gray-60: var(--ember-border-hi) !important;
+    --color-gray-50: var(--ember-faint) !important;
+    --color-gray-40: var(--ember-muted) !important;
+    --color-gray-10: var(--ember-fg) !important;
+    --color-gray-05: var(--ember-bright) !important;
+    --color-blue-40: var(--ember-accent) !important;
+    --color-blue-50: var(--ember-accent) !important;
+    --color-blue-60: var(--ember-rose) !important;
+    --color-surface-base-dark: var(--ember-base) !important;
+    --color-surface-subtle-dark: var(--ember-surface) !important;
+    --color-surface-raised-dark: var(--ember-raised) !important;
+    --color-surface-border-dark: var(--ember-border) !important;
+    --color-primary-default-dark: var(--ember-accent) !important;
+    --color-primary-hover-dark: var(--ember-accent-hi) !important;
+    --color-text-base-dark: var(--ember-fg) !important;
+    --color-text-secondary-dark: var(--ember-muted) !important;
+    --color-text-highlight-dark: var(--ember-accent) !important;
+    --layout-background-0: var(--ember-base) !important;
+    --layout-background-1: var(--ember-surface) !important;
+    --layout-background-2: var(--ember-raised) !important;
+    --layout-color-1: var(--ember-fg) !important;
+    --layout-border-0: var(--ember-border) !important;
+
+    --selected-item-color: var(--ember-accent) !important;
+    --selected-item-text-color: var(--ember-base) !important;
+    --in-content-accent-color: var(--ember-accent) !important;
+    --color-accent-primary: var(--ember-accent) !important;
+    --color-accent-primary-hover: var(--ember-accent-hi) !important;
+    --focus-outline-color: var(--ember-accent) !important;
+    --text-color: var(--ember-fg) !important;
+    --link-color: var(--ember-accent) !important;
+    --background-color-canvas: var(--ember-base) !important;
+    --background-color-box: var(--ember-surface) !important;
+    --border-color: var(--ember-border) !important;
+    --button-background-color: var(--ember-raised) !important;
+    --button-background-color-hover: var(--ember-hover) !important;
+    --button-text-color: var(--ember-fg) !important;
+    --button-border-color: var(--ember-border-hi) !important;
+    --button-background-color-primary: var(--ember-accent) !important;
+    --button-background-color-primary-hover: var(--ember-accent-hi) !important;
+    --button-text-color-primary: var(--ember-base) !important;
+    --button-primary-background-color: var(--ember-accent) !important;
+    --button-primary-text-color: var(--ember-base) !important;
+    --input-background-color: var(--ember-black) !important;
+    --input-border-color: var(--ember-border-hi) !important;
+    --page-nav-button-background-color-selected: var(--ember-raised) !important;
+    --page-nav-button-text-color-selected: var(--ember-accent) !important;
+  }
+  body { background-color: var(--ember-base) !important; color: var(--ember-fg) !important; }
+  button, input, select, textarea, .category, richlistitem { border-radius: 0 !important; }
+  #categories > .category[selected] {
+    background-color: var(--ember-raised) !important;
+    color: var(--ember-accent) !important;
+  }
+  ::selection { background: var(--ember-blood) !important; color: var(--ember-bright) !important; }
+}

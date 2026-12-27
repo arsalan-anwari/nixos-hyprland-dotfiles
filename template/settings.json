@@ -1,0 +1,8 @@
+{
+  "user": "user",
+  "hostname": "nixos",
+  "paths": {
+    "flake": "/home/user/nixos-config",
+    "dotfiles": "/home/user/nixos-hyprland-dotfiles"
+  }
+}

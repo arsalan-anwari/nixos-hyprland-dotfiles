@@ -1,0 +1,31 @@
+/* Ember palette: warm greys on black with one rose accent.
+ * GTK CSS colour names, @import-ed by waybar, wofi and gtk-3.0 / gtk-4.0.
+ * Other apps (hyprland, kitty, mako, qt, zed) copy these hex values; see README.md. */
+
+/* Surfaces: black up to warm near-blacks */
+@define-color ember_black     #000000;
+@define-color ember_base      #0a0a0a;
+@define-color ember_surface   #120f0e;
+@define-color ember_raised    #1c1817;
+@define-color ember_hover     #242020;
+
+/* Hairlines */
+@define-color ember_border    #2a2524;
+@define-color ember_border_hi #3a3433;
+
+/* Text: iron, steel, bone */
+@define-color ember_faint     #6f6e6e;
+@define-color ember_muted     #989898;
+@define-color ember_fg        #e7e7e7;
+@define-color ember_bright    #f8f8f8;
+
+/* Accent: skin tone, with the beard-shadow rose for selections */
+@define-color ember_accent    #d2b5ab;
+@define-color ember_accent_hi #ffe6d5;
+@define-color ember_rose      #8f6f6e;
+@define-color ember_blood     #483938;
+
+/* Status */
+@define-color ember_red       #c25b56;
+@define-color ember_amber     #c9a26b;
+@define-color ember_green     #8fa98a;

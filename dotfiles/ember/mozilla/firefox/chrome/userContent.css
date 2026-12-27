@@ -1,0 +1,146 @@
+/* Ember theme for Firefox's own pages (new tab, settings, add-ons, ...).
+   Websites are left alone: everything is scoped to about: pages. */
+@import url("ember-colors.css");
+
+@-moz-document url-prefix("about:") {
+  /* Firefox components (moz-button, moz-page-nav, ...) re-declare the design
+     tokens on their own element, so set them on every element, not just :root. */
+  :root, :root * {
+    color-scheme: dark !important;
+    --border-radius-xsmall: 0 !important;
+    --border-radius-small: 0 !important;
+    --border-radius-medium: 0 !important;
+    --border-radius-large: 0 !important;
+    --border-radius-xlarge: 0 !important;
+    --button-border-radius: 0 !important;
+    --input-border-radius: 0 !important;
+    --card-border-radius: 0 !important;
+    --dialog-border-radius: 0 !important;
+    --card-box-shadow: none !important;
+    --box-shadow-level-1: none !important;
+    --box-shadow-level-2: none !important;
+
+    --color-accent-primary: var(--ember-accent) !important;
+    --color-accent-primary-hover: var(--ember-accent-hi) !important;
+    --color-accent-primary-active: var(--ember-accent-hi) !important;
+    --color-accent-primary-selected: var(--ember-accent) !important;
+    --focus-outline-color: var(--ember-accent) !important;
+    --text-color: var(--ember-fg) !important;
+    --text-color-deemphasized: var(--ember-muted) !important;
+    --link-color: var(--ember-accent) !important;
+    --link-color-hover: var(--ember-accent-hi) !important;
+    --link-color-active: var(--ember-accent-hi) !important;
+    --icon-color: var(--ember-fg) !important;
+
+    --background-color-canvas: var(--ember-base) !important;
+    --background-color-box: var(--ember-surface) !important;
+    --background-color-list-item-hover: var(--ember-hover) !important;
+    --border-color: var(--ember-border) !important;
+    --border-color-interactive: var(--ember-border-hi) !important;
+    --border-color-selected: var(--ember-accent) !important;
+    --card-background-color: var(--ember-surface) !important;
+    --card-border-color: var(--ember-border) !important;
+
+    --button-background-color: var(--ember-raised) !important;
+    --button-background-color-hover: var(--ember-hover) !important;
+    --button-background-color-active: var(--ember-border) !important;
+    --button-text-color: var(--ember-fg) !important;
+    --button-border-color: var(--ember-border-hi) !important;
+    --button-background-color-primary: var(--ember-accent) !important;
+    --button-background-color-primary-hover: var(--ember-accent-hi) !important;
+    --button-background-color-primary-active: var(--ember-accent-hi) !important;
+    --button-text-color-primary: var(--ember-base) !important;
+    --button-text-color-primary-hover: var(--ember-base) !important;
+    --button-text-color-primary-active: var(--ember-base) !important;
+    --input-background-color: var(--ember-black) !important;
+    --input-border-color: var(--ember-border-hi) !important;
+    --input-text-color: var(--ember-fg) !important;
+
+    /* New tab page (activity stream). */
+    /* Status colours (message bars, badges). */
+    --background-color-information: var(--ember-surface) !important;
+    --background-color-success: var(--ember-surface) !important;
+    --background-color-warning: var(--ember-surface) !important;
+    --background-color-critical: var(--ember-surface) !important;
+    --icon-color-information: var(--ember-accent) !important;
+    --icon-color-success: var(--ember-green) !important;
+    --icon-color-warning: var(--ember-amber) !important;
+    --icon-color-critical: var(--ember-red) !important;
+    --message-bar-border-color: var(--ember-border-hi) !important;
+
+    --newtab-background-color: var(--ember-base) !important;
+    --newtab-background-color-secondary: var(--ember-surface) !important;
+    --newtab-text-primary-color: var(--ember-fg) !important;
+    --newtab-text-secondary-color: var(--ember-muted) !important;
+    --newtab-primary-action-background: var(--ember-accent) !important;
+    --newtab-element-hover-color: var(--ember-hover) !important;
+    --newtab-element-active-color: var(--ember-raised) !important;
+    --newtab-border-color: var(--ember-border) !important;
+    --newtab-button-background: var(--ember-raised) !important;
+    --newtab-button-hover-background: var(--ember-hover) !important;
+    --newtab-button-active-background: var(--ember-border) !important;
+    --newtab-button-text: var(--ember-fg) !important;
+    --newtab-wordmark-color: var(--ember-fg) !important;
+    --newtab-background-card: var(--ember-surface) !important;
+    --newtab-weather-background-color: var(--ember-surface) !important;
+
+    /* New tab search field: black box, hairline, accent on focus. */
+    --content-search-handoff-ui-background-color: var(--ember-black) !important;
+    --content-search-handoff-ui-border-radius: 0 !important;
+    --content-search-handoff-ui-border-width: 1px !important;
+    --content-search-handoff-ui-unfocused-border-color: var(--ember-border-hi) !important;
+    --content-search-handoff-ui-fakefocus-border-color: var(--ember-accent) !important;
+    --content-search-handoff-ui-fakefocus-box-shadow-inner: none !important;
+    --content-search-handoff-ui-fakefocus-box-shadow-outer: none !important;
+    --content-search-handoff-ui-color: var(--ember-fg) !important;
+    --content-search-handoff-ui-caret-color: var(--ember-accent) !important;
+    --searchbox-background-color: var(--ember-black) !important;
+    --searchbox-border-color: var(--ember-border-hi) !important;
+
+    /* Side navigation (settings, add-ons): selected = raised cell,
+       accent text and a 2px accent marker, like the bar's workspaces. */
+    --page-nav-button-border-radius: 0 !important;
+    --page-nav-button-background-color: transparent !important;
+    --page-nav-button-background-color-hover: var(--ember-hover) !important;
+    --page-nav-button-background-color-active: var(--ember-raised) !important;
+    --page-nav-button-background-color-selected: var(--ember-raised) !important;
+    --page-nav-button-text-color: var(--ember-muted) !important;
+    --page-nav-button-text-color-hover: var(--ember-fg) !important;
+    --page-nav-button-text-color-active: var(--ember-accent) !important;
+    --page-nav-button-text-color-selected: var(--ember-accent) !important;
+    --page-nav-button-indicator-background-color: var(--ember-accent) !important;
+    --page-nav-border-color: var(--ember-border) !important;
+  }
+
+  body {
+    background-color: var(--ember-base) !important;
+    color: var(--ember-fg) !important;
+  }
+  ::selection { background: var(--ember-blood) !important; color: var(--ember-bright) !important; }
+  :root { scrollbar-color: var(--ember-border-hi) transparent !important; }
+
+  /* Square everything that still hard-codes a radius. */
+  button, input, select, textarea, moz-button, moz-card, moz-toggle,
+  .card, .top-site-outer .tile, .top-site-icon, .search-handoff-button,
+  .search-inner-wrapper, .context-menu, .ds-card, .ds-card .img,
+  .search-wrapper input, .fake-textbox, dialog {
+    border-radius: 0 !important;
+  }
+}
+
+/* New tab / home: flat search field and shortcut tiles. */
+@-moz-document url("about:newtab"), url("about:home") {
+  .search-handoff-button, .search-wrapper input,
+  content-search-handoff-ui {
+    font-family: var(--ember-mono) !important;
+  }
+  .top-site-outer .tile {
+    background-color: var(--ember-surface) !important;
+    border: 1px solid var(--ember-border) !important;
+    box-shadow: none !important;
+  }
+  .top-site-outer:is(:hover, :focus-within) .tile {
+    border-color: var(--ember-accent) !important;
+  }
+  .top-site-outer .title { color: var(--ember-muted) !important; }
+}

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Small wrapper so every menu looks the same: wofi-menu "Prompt" [extra wofi args]
+# Reads options from stdin, prints the chosen line.
+prompt=$1; shift
+exec wofi --dmenu --insensitive --cache-file /dev/null \
+  --prompt "$prompt" --width 520 --height 360 "$@"

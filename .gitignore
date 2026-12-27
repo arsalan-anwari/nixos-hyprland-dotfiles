@@ -1,0 +1,11 @@
+# Runtime state apps write into linked config folders
+dotfiles/gtk-3.0/bookmarks
+dotfiles/zed/prompts/
+dotfiles/zed/conversations/
+dotfiles/zed/embeddings/
+result
+dotfiles/zsh/local.zsh
+dotfiles/zsh/.zcompdump*
+dotfiles/nvim/lua/local.lua
+.metadata_cache/
+__pycache__/

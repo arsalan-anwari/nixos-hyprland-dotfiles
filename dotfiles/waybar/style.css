@@ -1,0 +1,101 @@
+/* Waybar, Ember theme (GPUI Kit style: flat, square, hairline dividers). */
+@import "../ember/colors.css";
+@import url("file:///etc/dotfiles/state/accent.css"); /* accent from the settings menu */
+
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+window#waybar {
+  background: @ember_black;
+  color: @ember_fg;
+  border-bottom: 1px solid @ember_border;
+}
+
+tooltip {
+  background: @ember_surface;
+  border: 1px solid @ember_border_hi;
+}
+tooltip label {
+  color: @ember_fg;
+  padding: 4px 6px;
+}
+
+/* Brand tag */
+#custom-logo {
+  background: @ember_accent;
+  color: @ember_black;
+  font-weight: 800;
+  letter-spacing: 2px;
+  padding: 0 14px;
+}
+#custom-logo:hover { background: @ember_accent_hi; }
+
+/* Workspaces: numbered cells split by hairlines; the active one is a filled surface */
+#workspaces { border-right: 1px solid @ember_border; }
+#workspaces button {
+  padding: 0 11px;
+  color: @ember_faint;
+  background: transparent;
+  border-left: 1px solid @ember_border;
+  transition: none;
+}
+#workspaces button.empty { color: @ember_border_hi; }
+#workspaces button:hover {
+  background: @ember_hover;
+  color: @ember_fg;
+}
+#workspaces button.active {
+  background: @ember_raised;
+  color: @ember_accent;
+  font-weight: 800;
+}
+#workspaces button.urgent { color: @ember_black; background: @ember_red; }
+#workspaces button.special { color: @ember_rose; }
+
+#window {
+  padding: 0 14px;
+  color: @ember_muted;
+}
+window#waybar.empty #window { padding: 0; }
+
+/* Right-hand cells: one hairline to the left of each */
+#mpris, #cpu, #memory, #custom-drives, #network, #custom-logitech, #tray, #clock, #custom-power {
+  padding: 0 12px;
+  border-left: 1px solid @ember_border;
+  color: @ember_fg;
+}
+#mpris:hover, #cpu:hover, #memory:hover, #custom-drives:hover,
+#network:hover, #custom-logitech:hover, #clock:hover, #custom-power:hover {
+  background: @ember_hover;
+}
+
+#cpu.warning, #memory.warning, #custom-logitech.warning { color: @ember_amber; }
+#cpu.critical, #memory.critical, #custom-logitech.critical { color: @ember_red; }
+#custom-logitech.offline, #network.disconnected, #network.disabled { color: @ember_faint; }
+#mpris.paused, #mpris.stopped { color: @ember_muted; }
+
+#clock {
+  color: @ember_bright;
+  font-weight: 700;
+}
+
+#custom-power {
+  color: @ember_muted;
+  font-size: 14px;
+  padding: 0 14px;
+}
+#custom-power:hover { color: @ember_black; background: @ember_red; }
+
+#tray menu {
+  background: @ember_surface;
+  border: 1px solid @ember_border_hi;
+}
+#tray > .needs-attention { background: @ember_blood; }

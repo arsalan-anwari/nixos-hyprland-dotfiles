@@ -1,0 +1,17 @@
+{
+  "name": "dotfiles",
+  "description": "MCP servers set up by the nixos-hyprland-dotfiles repo",
+  "owner": { "name": "dotfiles" },
+  "plugins": [
+    {
+      "name": "mcp-servers",
+      "description": "Global MCP servers: docs, web, research, code search, design, images, NixOS",
+      "source": "./mcp-servers"
+    },
+    {
+      "name": "postgres",
+      "description": "Postgres MCP Pro (read-only) for the DATABASE_URI secret of the repo's BWS project; enable per project",
+      "source": "./postgres"
+    }
+  ]
+}

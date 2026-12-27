@@ -1,0 +1,9 @@
+#![enable(implicit_some)]
+#![enable(unwrap_newtypes)]
+#![enable(unwrap_variant_newtypes)]
+// rmpc (MPD client). Only overrides; `rmpc config` prints every option.
+(
+    address: "~/.local/state/mpd/socket",
+    theme: "ember",
+    enable_mouse: true,
+)

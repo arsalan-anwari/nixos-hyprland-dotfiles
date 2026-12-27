@@ -1,0 +1,5 @@
+{
+  "name": "postgres",
+  "version": "1.0.0",
+  "description": "Postgres MCP Pro (read-only) for the DATABASE_URI secret of the repo's BWS project"
+}

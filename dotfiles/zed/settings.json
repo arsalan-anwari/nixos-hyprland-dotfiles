@@ -1,0 +1,46 @@
+// Zed settings. ~/.config/zed is linked to this folder, so changes made in
+// Zed itself land in the repo; commit them.
+{
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "agent_servers": {
+    "claude-acp": {
+      "default_config_options": {
+        "model": "opus"
+      },
+      "type": "registry"
+    }
+  },
+  // Semantic code search for Zed's own agent. Same server, index (Milvus)
+  // and embeddings (Ollama) as Claude Code's (modules/nixos/programs/claude-code.nix).
+  "context_servers": {
+    "claude-context": {
+      "source": "custom",
+      "command": "claude-context-mcp",
+      "args": []
+    }
+  },
+  "auto_install_extensions": {
+    "starlark": true
+  },
+  // Tiltfiles open as Starlark; Tilt's own server (tilt lsp start) knows its functions.
+  "languages": {
+    "Starlark": {
+      "language_servers": ["tilt", "!starpls", "!buck2-lsp"]
+    }
+  },
+  "icon_theme": "Zed (Default)",
+  "theme": {
+    "mode": "system",
+    "dark": "Ember Dark",
+    "light": "Ember Dark"
+  },
+  "ui_font_family": "Inter",
+  "ui_font_size": 15,
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_size": 14,
+  "terminal": {
+    "font_family": "JetBrainsMono Nerd Font"
+  }
+}

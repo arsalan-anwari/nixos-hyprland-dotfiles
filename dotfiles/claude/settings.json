@@ -1,0 +1,64 @@
+{
+  "theme": "custom:ember",
+  "permissions": {
+    "deny": [
+      "Bash(bws *)",
+      "Read(~/.config/bws/**)",
+      "Edit(~/.config/bws/**)",
+      "Write(~/.config/bws/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Write|Edit|MultiEdit|NotebookEdit|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.claude/hooks/guard-secrets.py\"; [ ! -f \"$f\" ] || python3 \"$f\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mkdir -p \"$HOME/.context\" && touch \"$HOME/.context/.sync-trigger\""
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "ponytail@ponytail": true,
+    "drawio@drawio": true,
+    "mcp-servers@dotfiles": true,
+    "postgres@dotfiles": false,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "pyright-lsp@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "drawio": {
+      "source": {
+        "source": "github",
+        "repo": "jgraph/drawio-mcp"
+      }
+    },
+    "dotfiles": {
+      "source": {
+        "source": "directory",
+        "path": "/etc/dotfiles/repo/dotfiles/claude/plugins"
+      }
+    }
+  }
+}

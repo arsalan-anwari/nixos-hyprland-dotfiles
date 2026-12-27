@@ -1,0 +1,74 @@
+# Ember boot splash. Coordinates below are in wallpaper pixels (1920x1080,
+# see dotfiles/ember/make-wallpaper.sh) and get scaled to the screen.
+
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+sw = Window.GetWidth();
+sh = Window.GetHeight();
+sx = Window.GetX();
+sy = Window.GetY();
+
+# Wallpaper, scaled to fill like `swaybg -m fill`.
+wall = Image("wallpaper.png");
+scale = Math.Max(sw / wall.GetWidth(), sh / wall.GetHeight());
+ww = Math.Int(wall.GetWidth() * scale + 0.5);
+wh = Math.Int(wall.GetHeight() * scale + 0.5);
+wall_sprite = Sprite(wall.Scale(ww, wh));
+ox = sx + Math.Int((sw - ww) / 2);
+oy = sy + Math.Int((sh - wh) / 2);
+wall_sprite.SetPosition(ox, oy, 0);
+
+# Loading line: centred, under the tick marks on the wallpaper.
+track_w = Math.Int(240 * scale + 0.5);
+line_h = Math.Max(1, Math.Int(2 * scale + 0.5));
+track_x = ox + Math.Int(840 * scale + 0.5);
+track_y = oy + Math.Int(708 * scale + 0.5);
+
+track = Sprite(Image("track.png").Scale(track_w, line_h));
+track.SetPosition(track_x, track_y, 1);
+
+sweep_w = Math.Int(track_w / 4);
+sweep = Sprite(Image("sweep.png").Scale(sweep_w, line_h));
+sweep.SetPosition(track_x, track_y, 2);
+
+track.SetOpacity(0);
+sweep.SetOpacity(0);
+
+frame = 0;
+fun refresh_callback() {
+    # Fade in over ~0.5s, then sweep back and forth (~2.4s per round trip).
+    alpha = Math.Min(1, frame / 25);
+    track.SetOpacity(alpha);
+    sweep.SetOpacity(alpha);
+    t = (1 - Math.Cos(frame * Math.Pi / 60)) / 2;
+    sweep.SetX(track_x + Math.Int((track_w - sweep_w) * t));
+    frame++;
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+# Leave only the wallpaper on screen when handing over to Hyprland.
+fun quit_callback() {
+    track.SetOpacity(0);
+    sweep.SetOpacity(0);
+}
+Plymouth.SetQuitFunction(quit_callback);
+
+# Disk unlock / emergency prompts, should one ever be needed.
+prompt = NULL;
+fun display_normal_callback() {
+    prompt = NULL;
+}
+fun display_password_callback(text, bullets) {
+    s = text + "  ";
+    for (i = 0; i < bullets; i++) s += "*";
+    prompt = Sprite(Image.Text(s, 0.91, 0.91, 0.91));
+    prompt.SetPosition(sx + Math.Int((sw - prompt.GetImage().GetWidth()) / 2), track_y + 24, 3);
+}
+fun display_question_callback(text, entry) {
+    prompt = Sprite(Image.Text(text + "  " + entry, 0.91, 0.91, 0.91));
+    prompt.SetPosition(sx + Math.Int((sw - prompt.GetImage().GetWidth()) / 2), track_y + 24, 3);
+}
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+Plymouth.SetDisplayQuestionFunction(display_question_callback);

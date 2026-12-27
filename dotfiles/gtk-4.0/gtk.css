@@ -1,0 +1,122 @@
+/* GTK 4 / libadwaita, Ember theme. Palette: ../ember/colors.css */
+@import url("../ember/colors.css");
+@import url("file:///etc/dotfiles/state/accent.css"); /* accent from the settings menu */
+
+/* libadwaita colour names, mapped onto the Ember palette */
+@define-color accent_color        @ember_accent;
+@define-color accent_bg_color     @ember_accent;
+@define-color accent_fg_color     @ember_black;
+
+@define-color destructive_color    @ember_red;
+@define-color destructive_bg_color @ember_red;
+@define-color destructive_fg_color @ember_black;
+@define-color success_color        @ember_green;
+@define-color success_bg_color     @ember_green;
+@define-color success_fg_color     @ember_black;
+@define-color warning_color        @ember_amber;
+@define-color warning_bg_color     @ember_amber;
+@define-color warning_fg_color     @ember_black;
+@define-color error_color          @ember_red;
+@define-color error_bg_color       @ember_red;
+@define-color error_fg_color       @ember_black;
+
+@define-color window_bg_color     @ember_base;
+@define-color window_fg_color     @ember_fg;
+@define-color view_bg_color       @ember_base;
+@define-color view_fg_color       @ember_fg;
+
+@define-color headerbar_bg_color       @ember_black;
+@define-color headerbar_fg_color       @ember_fg;
+@define-color headerbar_border_color   @ember_border;
+@define-color headerbar_backdrop_color @ember_black;
+@define-color headerbar_shade_color    @ember_border;
+@define-color headerbar_darker_shade_color @ember_border;
+
+@define-color sidebar_bg_color          @ember_surface;
+@define-color sidebar_fg_color          @ember_fg;
+@define-color sidebar_backdrop_color    @ember_surface;
+@define-color sidebar_shade_color       @ember_border;
+@define-color sidebar_border_color      @ember_border;
+@define-color secondary_sidebar_bg_color       @ember_base;
+@define-color secondary_sidebar_fg_color       @ember_fg;
+@define-color secondary_sidebar_backdrop_color @ember_base;
+@define-color secondary_sidebar_shade_color    @ember_border;
+@define-color secondary_sidebar_border_color   @ember_border;
+
+@define-color card_bg_color      @ember_surface;
+@define-color card_fg_color      @ember_fg;
+@define-color card_shade_color   @ember_border;
+@define-color dialog_bg_color    @ember_surface;
+@define-color dialog_fg_color    @ember_fg;
+@define-color popover_bg_color   @ember_surface;
+@define-color popover_fg_color   @ember_fg;
+@define-color popover_shade_color @ember_border;
+@define-color thumbnail_bg_color @ember_surface;
+@define-color thumbnail_fg_color @ember_fg;
+
+@define-color shade_color             rgba(0, 0, 0, 0.5);
+@define-color scrollbar_outline_color @ember_black;
+
+/* libadwaita 1.6+ reads CSS variables; keep them in step with the names above. */
+:root {
+  --accent-color: #d2b5ab;
+  --accent-bg-color: #d2b5ab;
+  --accent-fg-color: #000000;
+  --destructive-color: #c25b56;
+  --destructive-bg-color: #c25b56;
+  --destructive-fg-color: #000000;
+  --success-color: #8fa98a;
+  --warning-color: #c9a26b;
+  --error-color: #c25b56;
+  --window-bg-color: #0a0a0a;
+  --window-fg-color: #e7e7e7;
+  --view-bg-color: #0a0a0a;
+  --view-fg-color: #e7e7e7;
+  --headerbar-bg-color: #000000;
+  --headerbar-fg-color: #e7e7e7;
+  --headerbar-border-color: #2a2524;
+  --headerbar-backdrop-color: #000000;
+  --headerbar-shade-color: #2a2524;
+  --sidebar-bg-color: #120f0e;
+  --sidebar-fg-color: #e7e7e7;
+  --sidebar-backdrop-color: #120f0e;
+  --sidebar-border-color: #2a2524;
+  --sidebar-shade-color: #2a2524;
+  --secondary-sidebar-bg-color: #0a0a0a;
+  --card-bg-color: #120f0e;
+  --card-fg-color: #e7e7e7;
+  --card-shade-color: #2a2524;
+  --dialog-bg-color: #120f0e;
+  --dialog-fg-color: #e7e7e7;
+  --popover-bg-color: #120f0e;
+  --popover-fg-color: #e7e7e7;
+  --popover-shade-color: #2a2524;
+  --thumbnail-bg-color: #120f0e;
+  --shade-color: rgba(0, 0, 0, 0.5);
+  --scrollbar-outline-color: #000000;
+  --window-radius: 0;
+  --border-radius: 0;
+}
+
+/* GPUI Kit shapes: square corners and hairline frames.
+ * Switches, radio buttons and avatars stay round. */
+window, window.csd, window.solid-csd, decoration, decoration-overlay,
+headerbar, .titlebar, dialog, messagedialog, .dialog-action-area,
+button, entry, spinbutton, dropdown, combobox, combobox > box > button,
+popover, popover > contents, popover > arrow, .popover, menu, .menu, .context-menu,
+tooltip, tooltip.background, notebook, notebook > header tab, tabbar tab,
+list, listview, row, .card, .boxed-list, frame, frame > border,
+infobar, .app-notification, toast, progressbar trough, progressbar progress,
+scale trough, scale highlight, scrollbar slider, levelbar trough, levelbar block,
+searchbar > revealer > box, textview, check, calendar, toolbar, .osd, .toolbar,
+sheet, bottom-sheet, alertdialog, .linked > *, .navigation-sidebar > row {
+  border-radius: 0;
+}
+popover > contents, popover.menu > contents, menu, .menu, tooltip {
+  border: 1px solid @ember_border_hi;
+}
+/* text selection only: widgets keep their own :selected styling */
+selection, text selection {
+  background-color: @ember_blood;
+  color: @ember_bright;
+}

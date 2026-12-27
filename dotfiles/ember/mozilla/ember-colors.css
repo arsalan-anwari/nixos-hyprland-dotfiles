@@ -1,0 +1,23 @@
+/* Ember palette for Firefox / Thunderbird (same values as ../colors.css).
+   Prefixed --ember-* so it can't clash with variables on web pages. */
+:root {
+  --ember-black: #000000;
+  --ember-base: #0a0a0a;
+  --ember-surface: #120f0e;
+  --ember-raised: #1c1817;
+  --ember-hover: #242020;
+  --ember-border: #2a2524;
+  --ember-border-hi: #3a3433;
+  --ember-faint: #6f6e6e;
+  --ember-muted: #989898;
+  --ember-fg: #e7e7e7;
+  --ember-bright: #f8f8f8;
+  --ember-accent: #d2b5ab;
+  --ember-accent-hi: #ffe6d5;
+  --ember-rose: #8f6f6e;
+  --ember-blood: #483938;
+  --ember-red: #c25b56;
+  --ember-amber: #c9a26b;
+  --ember-green: #8fa98a;
+  --ember-mono: "JetBrainsMono Nerd Font", monospace;
+}

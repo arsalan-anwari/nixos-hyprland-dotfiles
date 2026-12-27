@@ -1,0 +1,15 @@
+{
+  "user": "user",
+  "hostname": "example",
+  "features": {
+    "development": true,
+    "postgres": true,
+    "kubernetes": true,
+    "nextcloud": true,
+    "logitech": true,
+    "secrets": true,
+    "claude": true,
+    "agentSudo": true
+  },
+  "secrets": { "bwsProject": "00000000-0000-0000-0000-000000000000" }
+}

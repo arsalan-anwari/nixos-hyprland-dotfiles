@@ -1,0 +1,81 @@
+/* GTK 3 (adw-gtk3-dark), Ember theme. Palette: ../ember/colors.css */
+@import url("../ember/colors.css");
+@import url("file:///etc/dotfiles/state/accent.css"); /* accent from the settings menu */
+
+/* libadwaita colour names, mapped onto the Ember palette */
+@define-color accent_color        @ember_accent;
+@define-color accent_bg_color     @ember_accent;
+@define-color accent_fg_color     @ember_black;
+
+@define-color destructive_color    @ember_red;
+@define-color destructive_bg_color @ember_red;
+@define-color destructive_fg_color @ember_black;
+@define-color success_color        @ember_green;
+@define-color success_bg_color     @ember_green;
+@define-color success_fg_color     @ember_black;
+@define-color warning_color        @ember_amber;
+@define-color warning_bg_color     @ember_amber;
+@define-color warning_fg_color     @ember_black;
+@define-color error_color          @ember_red;
+@define-color error_bg_color       @ember_red;
+@define-color error_fg_color       @ember_black;
+
+@define-color window_bg_color     @ember_base;
+@define-color window_fg_color     @ember_fg;
+@define-color view_bg_color       @ember_base;
+@define-color view_fg_color       @ember_fg;
+
+@define-color headerbar_bg_color       @ember_black;
+@define-color headerbar_fg_color       @ember_fg;
+@define-color headerbar_border_color   @ember_border;
+@define-color headerbar_backdrop_color @ember_black;
+@define-color headerbar_shade_color    @ember_border;
+@define-color headerbar_darker_shade_color @ember_border;
+
+@define-color sidebar_bg_color          @ember_surface;
+@define-color sidebar_fg_color          @ember_fg;
+@define-color sidebar_backdrop_color    @ember_surface;
+@define-color sidebar_shade_color       @ember_border;
+@define-color sidebar_border_color      @ember_border;
+@define-color secondary_sidebar_bg_color       @ember_base;
+@define-color secondary_sidebar_fg_color       @ember_fg;
+@define-color secondary_sidebar_backdrop_color @ember_base;
+@define-color secondary_sidebar_shade_color    @ember_border;
+@define-color secondary_sidebar_border_color   @ember_border;
+
+@define-color card_bg_color      @ember_surface;
+@define-color card_fg_color      @ember_fg;
+@define-color card_shade_color   @ember_border;
+@define-color dialog_bg_color    @ember_surface;
+@define-color dialog_fg_color    @ember_fg;
+@define-color popover_bg_color   @ember_surface;
+@define-color popover_fg_color   @ember_fg;
+@define-color popover_shade_color @ember_border;
+@define-color thumbnail_bg_color @ember_surface;
+@define-color thumbnail_fg_color @ember_fg;
+
+@define-color shade_color             rgba(0, 0, 0, 0.5);
+@define-color scrollbar_outline_color @ember_black;
+
+/* GPUI Kit shapes: square corners and hairline frames.
+ * Switches, radio buttons and avatars stay round. */
+window, window.csd, window.solid-csd, decoration, decoration-overlay,
+headerbar, .titlebar, dialog, messagedialog, .dialog-action-area,
+button, entry, spinbutton, dropdown, combobox, combobox > box > button,
+popover, popover > contents, popover > arrow, .popover, menu, .menu, .context-menu,
+tooltip, tooltip.background, notebook, notebook > header tab, tabbar tab,
+list, listview, row, .card, .boxed-list, frame, frame > border,
+infobar, .app-notification, toast, progressbar trough, progressbar progress,
+scale trough, scale highlight, scrollbar slider, levelbar trough, levelbar block,
+searchbar > revealer > box, textview, check, calendar, toolbar, .osd, .toolbar,
+sheet, bottom-sheet, alertdialog, .linked > *, .navigation-sidebar > row {
+  border-radius: 0;
+}
+popover > contents, popover.menu > contents, menu, .menu, tooltip {
+  border: 1px solid @ember_border_hi;
+}
+/* text selection only: widgets keep their own :selected styling */
+selection, text selection {
+  background-color: @ember_blood;
+  color: @ember_bright;
+}

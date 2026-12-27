@@ -1,0 +1,55 @@
+# Mako notifications, Ember theme (palette: ../ember/README.md)
+font=JetBrainsMono Nerd Font 10
+width=380
+height=180
+margin=10
+padding=12,14
+outer-margin=6
+border-size=1
+border-radius=0
+icons=1
+max-icon-size=32
+icon-location=left
+anchor=top-right
+layer=overlay
+default-timeout=6000
+max-visible=5
+sort=-time
+
+background-color=#120f0eeb
+text-color=#e7e7e7
+border-color=#3a3433
+progress-color=over #483938
+
+format=<span color="#6f6e6e" size="small">%a</span>\n<b>%s</b>\n%b
+
+[urgency=low]
+text-color=#989898
+border-color=#2a2524
+
+[urgency=high]
+border-color=#c25b56
+default-timeout=0
+
+# Volume / brightness popups from ~/.config/waybar/scripts/osd
+[app-name=ember-osd]
+anchor=center
+width=340
+height=80
+padding=14,18
+border-color=#3a3433
+background-color=#120f0ef2
+text-color=#e7e7e7
+default-timeout=1200
+history=0
+icons=0
+text-alignment=center
+format=<span color="#6f6e6e" size="small" letter_spacing="2048">%s</span>\n%b
+
+# Bluetooth pairing asks Confirm/Deny as notification actions, mako only shows them via a menu.
+[app-name=blueman]
+default-timeout=0
+on-button-left=exec makoctl menu -n "$id" -- wofi --dmenu -p Bluetooth
+
+[mode=do-not-disturb]
+invisible=1

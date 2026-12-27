@@ -1,0 +1,5 @@
+{
+  "name": "mcp-servers",
+  "version": "1.0.0",
+  "description": "Global MCP servers: docs, web, research, code search, design, images, NixOS"
+}

@@ -1,0 +1,6 @@
+# KDE apps (Dolphin): colour scheme (Ember.colors) and icons.
+[UiSettings]
+ColorScheme=Ember
+
+[Icons]
+Theme=Papirus-Dark

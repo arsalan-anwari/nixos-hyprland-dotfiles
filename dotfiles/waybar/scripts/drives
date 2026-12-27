@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Usage of every mounted local disk for waybar (custom/drives): root is OS,
+# the others their filesystem label or D1, D2, ... in mount order.
+# A value turns amber from 80% and red from 90%.
+findmnt -rnbo SOURCE,TARGET,SIZE,USED,AVAIL,USE%,LABEL | awk '
+  function h(b,  u) { u = "B"; split("K M G T P", us, " ")
+    for (i = 1; b >= 1024 && i <= 5; i++) { b /= 1024; u = us[i] }
+    return sprintf("%.1f%s", b, u) }
+  function esc(s) { gsub(/\\x20/, " ", s); gsub(/&/, "\\&amp;", s); gsub(/</, "\\&lt;", s)
+    gsub(/>/, "\\&gt;", s); gsub(/\\/, "\\\\\\\\", s); gsub(/"/, "\\\"", s); return s }
+  $1 !~ /^\/dev\// || $1 ~ /\[/ || seen[$1]++ || $2 ~ /^\/(boot|efi)(\/|$)/ { next }
+  {
+    pct = $6 + 0
+    if ($2 == "/") name = "OS"
+    else if (NF >= 7) name = toupper(esc($7))
+    else name = "D" ++n
+    color = pct >= 90 ? "#c25b56" : pct >= 80 ? "#c9a26b" : ""
+    val = color ? "<span color=\x27" color "\x27>" pct "%</span>" : pct "%"
+    cell = "<span color=\x27#6f6e6e\x27>" name "</span> " val
+    tip = name "  " h($4) " / " h($3) " used on " esc($2) " (" h($5) " free)"
+    if ($2 == "/") { text = cell (text ? "   " text : ""); tips = tip (tips ? "\\n" tips : "") }
+    else { text = text (text ? "   " : "") cell; tips = tips (tips ? "\\n" : "") tip }
+  }
+  END { printf "{\"text\":\"%s\",\"tooltip\":\"%s\\nClick: file manager (Super+L)\"}\n", text, tips }'

@@ -1,0 +1,13 @@
+# The player popup from the bar's song widget: dotfiles/ember/player/player.py
+name = "Player popup"
+about = "Bar music widget (click the song in the bar)"
+
+[[section]]
+title = "Controls"
+keys = [
+  ["Space", "Play / pause"],
+  ["← / →", "Previous / next track"],
+  ["S", "Toggle shuffle"],
+  ["R", "Cycle repeat (off, playlist, track)"],
+  ["Super+Q", "Close"],
+]

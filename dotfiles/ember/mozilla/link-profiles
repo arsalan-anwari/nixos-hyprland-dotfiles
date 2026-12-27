@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Point every Firefox / Thunderbird profile's `chrome` folder at the Ember theme
+# in this repo. Safe to run any time; run by the ember-mozilla-theme user
+# service at login and whenever a profiles.ini changes.
+set -u
+here=$HOME/.config/ember/mozilla   # dotfiles/ember/mozilla in the repo
+
+link_app() { # app-name profiles-root
+  local app=$1 root=$2 ini=$2/profiles.ini path rel dir
+  [ -f "$ini" ] || return 0
+  while IFS='=' read -r key val; do
+    case $key in
+      IsRelative) rel=$val ;;
+      Path)
+        path=$val
+        if [ "${rel:-1}" = 1 ]; then dir=$root/$path; else dir=$path; fi
+        rel=1
+        [ -d "$dir" ] || continue
+        if [ -e "$dir/chrome" ] && [ ! -L "$dir/chrome" ]; then
+          mv "$dir/chrome" "$dir/chrome.before-ember"   # keep any old theme
+        fi
+        ln -sfn "$here/$app/chrome" "$dir/chrome"
+        # Prefs the app can't get from the system (Thunderbird); never
+        # replace a user.js the user wrote themselves.
+        if [ -f "$here/$app/user.js" ] && { [ -L "$dir/user.js" ] || [ ! -e "$dir/user.js" ]; }; then
+          ln -sfn "$here/$app/user.js" "$dir/user.js"
+        fi
+        echo "ember: $app -> $dir/chrome"
+        ;;
+    esac
+  done < "$ini"
+}
+
+for r in "$HOME/.config/mozilla/firefox" "$HOME/.mozilla/firefox"; do link_app firefox "$r"; done
+for r in "$HOME/.thunderbird" "$HOME/.config/thunderbird" "$HOME/.config/mozilla/thunderbird"; do
+  link_app thunderbird "$r"
+done

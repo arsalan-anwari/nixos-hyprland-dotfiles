@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Power menu (bar power button, Super+Esc). Run again to close.
+pkill wofi && exit 0
+here=$(dirname "$0")
+
+choice=$(printf '%s\n' \
+  $'\U000F0709  Reboot' \
+  $'\U000F0425  Shut down' |
+  "$here/wofi-menu" "Power" --height 150)
+
+case $choice in
+  *"Reboot")    systemctl reboot ;;
+  *"Shut down") systemctl poweroff ;;
+esac

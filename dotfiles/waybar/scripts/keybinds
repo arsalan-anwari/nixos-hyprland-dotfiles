@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Shortcut window (Super+/): dotfiles/ember/shortcuts. Run again to close.
+pkill -f '^\S*python3 -I \S*/ember/shortcuts/shortcuts\.py' && exit 0
+exec ember-shortcuts

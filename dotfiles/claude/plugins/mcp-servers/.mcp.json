@@ -1,0 +1,70 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "with-secrets",
+      "args": [
+        "npx",
+        "-y",
+        "@upstash/context7-mcp"
+      ]
+    },
+    "firecrawl": {
+      "command": "with-secrets",
+      "args": [
+        "npx",
+        "-y",
+        "firecrawl-mcp"
+      ]
+    },
+    "rust-research": {
+      "command": "rust-research-mcp",
+      "args": [
+        "--download-dir",
+        "${HOME}/Documents/research-papers",
+        "--log-level",
+        "warn"
+      ]
+    },
+    "claude-context": {
+      "command": "claude-context-mcp"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp",
+        "--browser",
+        "chromium",
+        "--executable-path",
+        "/run/current-system/sw/bin/chromium",
+        "--headless"
+      ]
+    },
+    "wirekitty": {
+      "type": "http",
+      "url": "https://mcp.wirekitty.dev/mcp"
+    },
+    "huggingface": {
+      "command": "with-secrets",
+      "args": [
+        "sh",
+        "-c",
+        "DEFAULT_HF_TOKEN=\"$HF_API_KEY\" exec npx -y @llmindset/hf-mcp-server"
+      ]
+    },
+    "recraft": {
+      "command": "with-secrets",
+      "args": [
+        "npx",
+        "-y",
+        "@recraft-ai/mcp-recraft-server"
+      ],
+      "env": {
+        "IMAGE_STORAGE_DIRECTORY": "${HOME}/Pictures/recraft"
+      }
+    },
+    "nixos": {
+      "command": "mcp-nixos"
+    }
+  }
+}

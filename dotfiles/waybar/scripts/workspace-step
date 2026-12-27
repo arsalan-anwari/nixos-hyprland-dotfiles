@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Go to the previous/next of the 5 workspaces (Super+Alt+Left/Right).
+# Stops at 1 and 5 instead of wrapping around or making workspace 6.
+#   workspace-step prev|next
+set -u
+COUNT=5 # matches "persistent-workspaces" in ../config.jsonc
+id=$(hyprctl activeworkspace -j | jq -r .id)
+case ${1:-} in
+  prev) to=$((id - 1)) ;;
+  next) to=$((id + 1)) ;;
+  *) echo "usage: workspace-step prev|next" >&2; exit 2 ;;
+esac
+# From a special workspace (negative id) or one above COUNT, just clamp.
+[ "$to" -lt 1 ] && to=1
+[ "$to" -gt "$COUNT" ] && to=$COUNT
+[ "$to" -eq "$id" ] && exit 0
+hyprctl dispatch "hl.dsp.focus({ workspace = $to })" >/dev/null
