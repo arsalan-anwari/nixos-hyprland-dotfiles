@@ -3,11 +3,11 @@
 NixOS + Hyprland desktop in the **Ember** theme: dark, square, one accent
 colour across every app. Settings are changed from a menu (**Super+M**).
 
-![Terminals: Neovim, shell, audio mixer](docs/screenshots/02-terminals.png)
+![Desktop](docs/screenshots/01-desktop.png)
 
 | | |
 |---|---|
-| ![Desktop](docs/screenshots/01-desktop.png) Desktop | ![Settings menu](docs/screenshots/03-settings.png) Settings menu (Super+M) |
+| ![Terminals](docs/screenshots/02-terminals.png) Neovim, shell, audio mixer | ![Settings menu](docs/screenshots/03-settings.png) Settings menu (Super+M) |
 | ![Shortcuts](docs/screenshots/04-shortcuts.png) Shortcuts (Super+/) | ![Launcher](docs/screenshots/05-launcher.png) Launcher (Super+Space) |
 | ![Files](docs/screenshots/06-files.png) Dolphin | ![Player](docs/screenshots/07-player.png) Player |
 | ![Power menu](docs/screenshots/08-power.png) Power menu (Super+Esc) | ![OnlyOffice](docs/screenshots/09-office.png) OnlyOffice |
