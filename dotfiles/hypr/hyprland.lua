@@ -401,7 +401,7 @@ hl.layer_rule({
 
 hl.window_rule({
     name  = "ember-player",
-    match = { class = "^nl\\.ember\\.Player$" },
+    match = { class = "^ember\\.Player$" },
     float  = true,
     size   = "560 210",
     center = true,
@@ -409,7 +409,7 @@ hl.window_rule({
 
 hl.window_rule({
     name  = "ember-shortcuts",
-    match = { class = "^nl\\.ember\\.Shortcuts$" },
+    match = { class = "^ember\\.Shortcuts$" },
     float  = true,
     size   = "760 680",
     center = true,
