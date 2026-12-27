@@ -19,6 +19,7 @@ let
         "''${gappsWrapperArgs[@]}" \
         --add-flags '-I "$HOME/.config/ember/player/player.py"'
       makeWrapper ${pkgs.python3}/bin/python3 $out/bin/ember-settings \
+        --prefix PATH : ${pkgs.imagemagick}/bin \
         --add-flags '-I "$HOME/.config/ember/settings/settings.py"'
     '';
   };

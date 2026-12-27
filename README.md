@@ -70,7 +70,7 @@ values that differ from `settings.default.json` are stored.
 | Page | Applies |
 |---|---|
 | Identity & locale: user, full name, hostname, time zone, locale, keyboard layout, git name/email | on rebuild (keyboard layout also at once) |
-| Look: wallpaper, accent, bar at start | at once (boot splash on rebuild) |
+| Look: wallpaper, accent, logo on/off, bar at start | at once (boot splash on rebuild) |
 | Modules: optional feature groups, below | on rebuild |
 | Displays & input: per monitor mode, scale, position; mouse speed, natural scroll, tap to click | at once |
 
@@ -80,8 +80,8 @@ once go through `ember-settings --sync`, which writes
 `accent.css` (imported by waybar, wofi and GTK), then reloads Hyprland. It
 also runs at every login.
 
-The accent covers Hyprland borders, waybar, wofi, GTK apps and the boot
-splash. Kitty, Neovim, Zed, Firefox, Thunderbird, mako and the cursor keep
+The accent covers Hyprland borders, waybar, wofi, GTK apps, the logo on
+the wallpaper and the boot splash. Kitty, Neovim, Zed, Firefox, Thunderbird, mako and the cursor keep
 the default rose.
 
 ### Modules

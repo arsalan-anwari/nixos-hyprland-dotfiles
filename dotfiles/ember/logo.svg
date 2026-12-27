@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <path d="M80 6 L154 80 L80 154 L6 80 Z" fill="none" stroke="#ACCENT" stroke-opacity="0.5" stroke-width="1.5"/>
+  <path d="M80 34 L126 80 L80 126 L34 80 Z" fill="none" stroke="#ACCENT" stroke-opacity="0.22" stroke-width="1"/>
+  <rect x="68" y="68" width="24" height="24" fill="#ACCENT"/>
+</svg>

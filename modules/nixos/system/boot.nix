@@ -22,6 +22,7 @@ in
       (pkgs.callPackage ../../../pkgs/ember-plymouth {
         wallpaper = ../../../dotfiles/ember/wallpapers + "/${look.wallpaper}.png";
         accent = builtins.head (accents.${look.accent} or accents.rose);
+        logo = if look.logo then ../../../dotfiles/ember/logo.svg else null;
       })
     ];
     # Draw on the firmware framebuffer right away instead of waiting for the

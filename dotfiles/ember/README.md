@@ -73,6 +73,14 @@ The settings menu (Super+M) picks the accent from `accents.json`
 Everything else uses the rose values above. Add an entry to `accents.json` to
 add a choice.
 
+## Logo
+
+`logo.svg` is drawn in the middle of the wallpaper (and the boot splash),
+with `#ACCENT` replaced by the current accent: a hairline diamond around a
+filled square. Replace the file to use your own mark (keep it about
+160x160, inside the tick marks), or switch it off in the menu (Look > Logo).
+The menu composes the result into `~/.local/state/dotfiles/wallpaper.png`.
+
 ## Wallpapers
 
 `wallpapers/*.png` are the choices in the settings menu; add a PNG there (and

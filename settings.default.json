@@ -5,7 +5,10 @@
   "timeZone": "UTC",
   "locale": "en_US.UTF-8",
   "keyboardLayout": "us",
-  "git": { "name": "", "email": "" },
+  "git": {
+    "name": "",
+    "email": ""
+  },
   "paths": {
     "flake": "/home/user/nixos-config",
     "dotfiles": "/home/user/nixos-hyprland-dotfiles"
@@ -27,9 +30,23 @@
     "bwsProject": "",
     "bwsServer": "https://vault.bitwarden.com"
   },
-  "look": { "wallpaper": "grid", "accent": "rose", "bar": true },
+  "look": {
+    "wallpaper": "grid",
+    "accent": "rose",
+    "logo": true,
+    "bar": true
+  },
   "displays": [
-    { "output": "", "mode": "preferred", "position": "auto", "scale": "auto" }
+    {
+      "output": "",
+      "mode": "preferred",
+      "position": "auto",
+      "scale": "auto"
+    }
   ],
-  "input": { "sensitivity": 0, "naturalScroll": false, "tapToClick": true }
+  "input": {
+    "sensitivity": 0,
+    "naturalScroll": false,
+    "tapToClick": true
+  }
 }
