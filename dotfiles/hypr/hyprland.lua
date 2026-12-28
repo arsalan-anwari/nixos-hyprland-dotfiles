@@ -414,3 +414,7 @@ hl.window_rule({
     size   = "760 680",
     center = true,
 })
+
+
+-- Machine-specific rules from the config flake, if it links one.
+pcall(dofile, home .. "/.config/hypr-local.lua")
