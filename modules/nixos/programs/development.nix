@@ -1,8 +1,11 @@
-# features.development: language toolchains (Rust, Python, Node.js).
+# features.development: language toolchains (Rust, Python, Node.js) and
+# Nimbalyst, themed via dotfiles/nimbalyst (pick Ember once in its settings).
 { config, lib, pkgs, ... }:
 
 lib.mkIf config.dotfiles.settings.features.development {
   environment.systemPackages = with pkgs; [
+    (callPackage ../../../pkgs/nimbalyst { })
+
     # Rust: rustup manages toolchains (`rustup default stable` once after install).
     rustup
     gcc         # linker used by rustc

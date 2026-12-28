@@ -20,6 +20,7 @@
     "development": false,
     "postgres": false,
     "kubernetes": false,
+    "gfx": false,
     "nextcloud": false,
     "logitech": false,
     "secrets": false,

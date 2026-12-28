@@ -52,7 +52,8 @@ Hyprland, waybar, wofi, mako, kitty, Dolphin, zsh, Neovim, Zed, Firefox,
 Thunderbird, OnlyOffice, MPD + rmpc, plus a matching GTK/Qt theme, cursor and
 boot splash.
 
-Optional (turn on in Super+M → Modules): development tools, PostgreSQL,
+Optional (turn on in Super+M → Modules): development tools (with Nimbalyst),
+Blender + Goxel, PostgreSQL,
 Docker + Kubernetes, Nextcloud, Logitech, Bitwarden secrets, Claude Code,
 passwordless sudo.
 

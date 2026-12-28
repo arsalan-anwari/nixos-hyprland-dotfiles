@@ -1,0 +1,31 @@
+{
+  "id": "ember",
+  "name": "Ember",
+  "version": "1.0.0",
+  "author": "nixos-hyprland-dotfiles",
+  "description": "Warm near-blacks with one rose accent",
+  "isDark": true,
+  "colors": {
+    "bg": "#0a0a0a",
+    "bg-secondary": "#120f0e",
+    "bg-tertiary": "#1c1817",
+    "bg-hover": "#242020",
+    "bg-selected": "#1c1817",
+    "bg-active": "#483938",
+    "text": "#e7e7e7",
+    "text-muted": "#989898",
+    "text-faint": "#6f6e6e",
+    "text-disabled": "#6f6e6e",
+    "border": "#2a2524",
+    "border-focus": "#d2b5ab",
+    "primary": "#d2b5ab",
+    "primary-hover": "#ffe6d5",
+    "link": "#d2b5ab",
+    "link-hover": "#ffe6d5",
+    "success": "#8fa98a",
+    "warning": "#c9a26b",
+    "error": "#c25b56",
+    "info": "#8f6f6e"
+  },
+  "tags": ["dark"]
+}

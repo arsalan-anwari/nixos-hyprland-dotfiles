@@ -64,6 +64,10 @@ in
       ".config/rmpc" = "rmpc";
     } // lib.optionalAttrs s.features.office {
       ".local/share/onlyoffice/desktopeditors/uithemes" = "ember/onlyoffice";
+    } // lib.optionalAttrs s.features.development {
+      ".config/@nimbalyst/electron/themes/ember" = "nimbalyst/ember";
+    } // lib.optionalAttrs s.features.gfx {
+      ".config/goxel/themes" = "goxel/themes";
     } // lib.optionalAttrs s.features.claude {
       # settings.local.json, credentials and CLAUDE.md stay local
       # (or come from your config flake as absolute links).
@@ -75,6 +79,10 @@ in
     systemd.tmpfiles.rules = lib.mapAttrsToList
       (target: src: "L+ ${home}/${target} - - - - ${source src}")
       cfg.links
+      # Parents tmpfiles would otherwise create as root, in folders these apps write to.
+      ++ map (d: "d ${home}/${d} - ${s.user} users -")
+        (lib.optionals s.features.development [ ".config/@nimbalyst" ".config/@nimbalyst/electron" ".config/@nimbalyst/electron/themes" ]
+          ++ lib.optional s.features.gfx ".config/goxel")
       ++ [
         # nixos-rebuild reads the flake from /etc/nixos.
         "L+ /etc/nixos - - - - ${s.paths.flake}"

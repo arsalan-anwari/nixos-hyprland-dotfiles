@@ -3,6 +3,7 @@
 {
   imports = [
     ./development.nix
+    ./gfx.nix
     ./postgres.nix
     ./editors.nix
     ./shell.nix
