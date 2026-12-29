@@ -30,6 +30,7 @@ end
 local terminal    = "kitty"
 local fileManager = "dolphin"
 local calendar    = scripts .. "/calendar"
+local colorPicker = "eyedropper"
 local keybinds    = scripts .. "/keybinds"
 local menu        = "pkill wofi || wofi --show drun"
 local runMenu     = "pkill wofi || wofi --show run"
@@ -243,6 +244,7 @@ bind(mainMod .. " + R", hl.dsp.exec_cmd(runMenu), "Run a command")
 section("Custom", "Launch")
 bind(mainMod .. " + L", hl.dsp.exec_cmd(fileManager), "File manager (Dolphin, floating)")
 bind(mainMod .. " + K", hl.dsp.exec_cmd(calendar), "Calendar (Thunderbird, floating)")
+bind(mainMod .. " + C", hl.dsp.exec_cmd(colorPicker), "Colour picker (Eyedropper, floating)")
 
 section("Custom", "Menus and bar")
 bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd(powerMenu), "Power menu")
@@ -404,6 +406,13 @@ hl.window_rule({
     match = { class = "^ember\\.Player$" },
     float  = true,
     size   = "560 210",
+    center = true,
+})
+
+hl.window_rule({
+    name  = "color-picker",
+    match = { class = "^com\\.github\\.finefindus\\.eyedropper$" },
+    float  = true,
     center = true,
 })
 

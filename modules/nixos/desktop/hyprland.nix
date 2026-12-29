@@ -34,6 +34,8 @@
     btop                 # resource monitor (click CPU / RAM)
     jq                   # JSON in bar scripts
     grim slurp           # screenshots
+    eyedropper           # colour picker (Super+C)
+    hyprpicker           # the Hyprland portal uses it to pick a pixel for eyedropper
     wl-clipboard         # wl-copy / wl-paste
   ];
 
