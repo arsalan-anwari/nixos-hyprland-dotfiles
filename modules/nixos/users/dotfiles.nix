@@ -65,7 +65,7 @@ in
     } // lib.optionalAttrs s.features.office {
       ".local/share/onlyoffice/desktopeditors/uithemes" = "ember/onlyoffice";
     } // lib.optionalAttrs s.features.development {
-      ".config/@nimbalyst/electron/themes/ember" = "nimbalyst/ember";
+      ".config/@nimbalyst/electron/extensions/ember" = "nimbalyst/ember";
     } // lib.optionalAttrs s.features.gfx {
       ".config/goxel/themes" = "goxel/themes";
     } // lib.optionalAttrs s.features.claude {
@@ -81,7 +81,7 @@ in
       cfg.links
       # Parents tmpfiles would otherwise create as root, in folders these apps write to.
       ++ map (d: "d ${home}/${d} - ${s.user} users -")
-        (lib.optionals s.features.development [ ".config/@nimbalyst" ".config/@nimbalyst/electron" ".config/@nimbalyst/electron/themes" ]
+        (lib.optionals s.features.development [ ".config/@nimbalyst" ".config/@nimbalyst/electron" ".config/@nimbalyst/electron/extensions" ]
           ++ lib.optional s.features.gfx ".config/goxel")
       ++ [
         # nixos-rebuild reads the flake from /etc/nixos.

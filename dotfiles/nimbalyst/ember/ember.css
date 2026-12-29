@@ -1,0 +1,13 @@
+/* Square everything except round controls (switches, radios, status dots). */
+*:not(.rounded-full):not(input[type="radio"]):not([style*="50%"]):not([style*="9999px"]) {
+  border-radius: 0 !important;
+}
+
+:root {
+  --nim-font-mono: "JetBrainsMono Nerd Font", monospace;
+  --monaco-monospace-font: "JetBrainsMono Nerd Font", monospace;
+}
+
+::selection {
+  background: #483938;
+}

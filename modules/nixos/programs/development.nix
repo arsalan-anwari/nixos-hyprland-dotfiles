@@ -1,5 +1,5 @@
 # features.development: language toolchains (Rust, Python, Node.js) and
-# Nimbalyst, themed via dotfiles/nimbalyst (pick Ember once in its settings).
+# Nimbalyst, themed by the extension in dotfiles/nimbalyst (pick Ember once in its settings).
 { config, lib, pkgs, ... }:
 
 lib.mkIf config.dotfiles.settings.features.development {

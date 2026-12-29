@@ -62,7 +62,7 @@ small uppercase labels, monospace for data.
 | OnlyOffice | `dotfiles/ember/onlyoffice/theme-ember.json` (patched to apply in `modules/nixos/programs/office.nix`) |
 | Blender  | `dotfiles/blender/startup/ember_theme.py` (runs at every start) |
 | Goxel    | `dotfiles/goxel/themes/ember.ini` (made the default in `modules/nixos/programs/gfx.nix`) |
-| Nimbalyst | `dotfiles/nimbalyst/ember/theme.json` (pick Ember once in its settings) |
+| Nimbalyst | `dotfiles/nimbalyst/ember/` (extension: theme, editor colours, square corners; pick Ember once in its settings) |
 | Cursor   | `pkgs/ember-cursors/` (colours in `default.nix`) |
 
 If you change a colour, grep the repo for its hex value.
