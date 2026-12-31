@@ -48,7 +48,7 @@ nixos-hyprland-dotfiles/    this repo (shared)
 
 ## Included
 
-Hyprland, waybar, wofi, mako, kitty, Dolphin, zsh, Neovim, Zed, Firefox,
+Hyprland, waybar, wofi, mako, kitty, Dolphin, zsh, Neovim, Firefox,
 Thunderbird, OnlyOffice, MPD + rmpc, plus a matching GTK/Qt theme, cursor and
 boot splash.
 
@@ -59,20 +59,28 @@ passwordless sudo.
 
 ## Shortcuts
 
-| Keys                 | Action                         |
-|----------------------|--------------------------------|
-| Super+M              | settings menu                  |
-| Super+/              | all shortcuts                  |
-| Super+Space          | app launcher                   |
-| Super+Enter          | terminal                       |
-| Super+L              | file manager                   |
-| Super+Q              | close window                   |
-| Super+F              | fullscreen                     |
-| Super+1..5           | workspace (Shift: move window) |
-| Super+S              | scratchpad                     |
-| Super+B              | toggle bar                     |
-| Super+Esc            | power menu                     |
-| Print                | screenshot of a region         |
+| Keys                 | Action                                  |
+|----------------------|-----------------------------------------|
+| Super+M              | settings menu                           |
+| Super+/              | all shortcuts                           |
+| Super+Space          | app launcher                            |
+| Super+R              | run a command                           |
+| Super+Enter          | terminal                                |
+| Super+L              | file manager                            |
+| Super+K              | calendar                                |
+| Super+C              | colour picker                           |
+| Super+Q              | close window                            |
+| Super+F              | fullscreen                              |
+| Super+V              | float / tile window                     |
+| Super+P              | pseudo-tile window                      |
+| Super+J              | swap split direction                    |
+| Super+Arrows         | focus window                            |
+| Super+1..5           | workspace (Shift: move window)          |
+| Super+Alt+Left/Right | previous / next workspace               |
+| Super+S              | scratchpad (Ctrl: move window there)    |
+| Super+B              | toggle bar                              |
+| Super+Esc            | power menu                              |
+| Print, Super+Shift+S | screenshot of a region                  |
 
 ## License
 

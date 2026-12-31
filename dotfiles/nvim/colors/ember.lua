@@ -1,5 +1,4 @@
 -- Ember colour scheme for Neovim (palette: ../../ember/README.md).
--- Syntax colours match the Zed theme (../../zed/themes/ember.json).
 vim.cmd("highlight clear")
 vim.g.colors_name = "ember"
 vim.o.background = "dark"

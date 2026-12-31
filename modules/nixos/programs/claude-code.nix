@@ -17,7 +17,7 @@ let
   '';
   milvusUser = pkgs.writeText "user.yaml" "# overrides for milvus.yaml\n";
 
-  # claude-context's MCP server, for Claude Code and Zed. Installed once per
+  # claude-context's MCP server, for Claude Code. Installed once per
   # version into ~/.local/share/claude-context (npx would reinstall it inside
   # the client's start-up timeout and can leave a broken cache when killed).
   claude-context-mcp = pkgs.writeShellApplication {

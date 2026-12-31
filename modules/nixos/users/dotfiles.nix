@@ -55,7 +55,6 @@ in
       # KDE apps (Dolphin) take their colours from a named scheme, else Breeze Light.
       ".config/kdeglobals" = "kde/kdeglobals";
       ".local/share/color-schemes/Ember.colors" = "kde/Ember.colors";
-      ".config/zed" = "zed";
       ".config/zsh" = "zsh";
       ".config/nvim" = "nvim";
       ".config/wiremix" = "wiremix";

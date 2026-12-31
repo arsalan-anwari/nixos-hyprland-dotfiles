@@ -1,6 +1,6 @@
 /* Ember palette: warm greys on black with one rose accent.
  * GTK CSS colour names, @import-ed by waybar, wofi and gtk-3.0 / gtk-4.0.
- * Other apps (hyprland, kitty, mako, qt, zed) copy these hex values; see README.md. */
+ * Other apps (hyprland, kitty, mako, qt) copy these hex values; see README.md. */
 
 /* Surfaces: black up to warm near-blacks */
 @define-color ember_black     #000000;

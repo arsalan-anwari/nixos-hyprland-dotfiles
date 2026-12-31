@@ -51,7 +51,6 @@ small uppercase labels, monospace for data.
 | Qt 5/6   | `dotfiles/qt5ct/colors/ember.conf`, `dotfiles/qt6ct/colors/ember.conf` |
 | mako     | `dotfiles/mako/config`                 |
 | kitty    | `dotfiles/kitty/ember.conf`              |
-| Zed      | `dotfiles/zed/themes/ember.json`         |
 | Neovim   | `dotfiles/nvim/colors/ember.lua`         |
 | wiremix  | `dotfiles/wiremix/wiremix.toml`        |
 | rmpc     | `dotfiles/rmpc/themes/ember.ron`         |
