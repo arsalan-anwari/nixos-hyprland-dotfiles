@@ -1,9 +1,10 @@
 # features.music: MPD as a user service (config in dotfiles/mpd) so it can reach the
 # session's PipeWire, rmpc as the TUI client, mpd-mpris for waybar/media keys.
+# ffmpeg and deno are what yt-dlp (ytmp3-dl) needs to download YouTube audio.
 { config, lib, pkgs, ... }:
 
 lib.mkIf config.dotfiles.settings.features.music {
-  environment.systemPackages = with pkgs; [ mpd rmpc ];
+  environment.systemPackages = with pkgs; [ mpd rmpc ffmpeg deno ];
 
   systemd.user.services.mpd = {
     description = "Music Player Daemon";
